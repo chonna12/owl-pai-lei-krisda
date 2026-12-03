@@ -1,3 +1,4 @@
+// Sign-in and registration forms; restore existing sessions through /api/me.
 // login.js — Authentication logic (Sign in + Register).
 // HTML lives in index.html, CSS lives in styles.css.
 // Sign in  → POST /api/login    (session stored in PostgreSQL)
@@ -8,7 +9,9 @@
 
   // ── Helpers ──────────────────────────────────────────────────────────────────
 
-  function $(id) { return document.getElementById(id); }
+  function $(id) {
+    return document.getElementById(id);
+  }
 
   function setError(panelId, msg) {
     const el = $(panelId);
@@ -42,8 +45,12 @@
 
   // ── Sync header with real user data from DB ───────────────────────────────────
 
+  // Show the current user's name, initials, and role in the header.
+
   function updateHeaderUser(user) {
     window.currentUser = user;
+    const shippingMenu = $('menu-shipping-orders');
+    if (shippingMenu) shippingMenu.hidden = !user.canSell;
     const nameEl = $('demo-status');
     const avatarEl = document.querySelector('.avatar');
 
@@ -71,14 +78,24 @@
     if (avatarEl && user.name) {
       avatarEl.textContent = user.name
         .split(' ')
-        .map(w => w[0])
+        .map((w) => w[0])
         .join('')
         .toUpperCase()
         .slice(0, 2);
     }
   }
 
+  // Update the user state and close the sign-in overlay.
+
+  function openStaffPage(user) {
+    if (user.isAdmin) window.location.replace('/admin.html');
+    else if (user.isQc) window.location.replace('/qc.html');
+    else return false;
+    return true;
+  }
+
   function onLoginSuccess(user, successMessage = '') {
+    if (openStaffPage(user)) return;
     window.currentUser = user;
     updateHeaderUser(user);
     if (successMessage) {
@@ -92,6 +109,8 @@
   }
 
   // ── Tab switcher ──────────────────────────────────────────────────────────────
+
+  // Switch between sign-in and registration tabs.
 
   function initTabs() {
     const tabLogin = $('tab-login');
@@ -126,6 +145,8 @@
   }
 
   // ── Sign-in form ──────────────────────────────────────────────────────────────
+
+  // Submit the sign-in form to POST /api/login.
 
   function initLoginForm() {
     const form = $('login-form');
@@ -169,6 +190,8 @@
 
   // ── Register form ─────────────────────────────────────────────────────────────
 
+  // Validate and submit the account and address to POST /api/register.
+
   function initRegisterForm() {
     const form = $('register-form');
     if (!form) return;
@@ -194,7 +217,10 @@
         return;
       }
       if (!phone || !addressLine || !district || !province || !postalCode) {
-        setError('register-error', 'Home address is required (phone, address line, district, province, postal code).');
+        setError(
+          'register-error',
+          'Home address is required (phone, address line, district, province, postal code).',
+        );
         return;
       }
       if (password.length < 8) {
@@ -214,8 +240,17 @@
           headers: { 'Content-Type': 'application/json' },
           // Role is not sent — backend assigns a default role
           body: JSON.stringify({
-            full_name: fullName, email, password,
-            address: { recipientName: fullName, phone, addressLine, district, province, postalCode }
+            full_name: fullName,
+            email,
+            password,
+            address: {
+              recipientName: fullName,
+              phone,
+              addressLine,
+              district,
+              province,
+              postalCode,
+            },
           }),
         });
         const data = await res.json();
@@ -226,7 +261,10 @@
         }
 
         // Auto-login after successful registration and briefly show confirmation.
-        onLoginSuccess(data.user || {}, 'Account created successfully with home address. Signing you in…');
+        onLoginSuccess(
+          data.user || {},
+          'Account created successfully with home address. Signing you in…',
+        );
       } catch (_) {
         setError('register-error', 'Network error — check that the backend is running.');
       } finally {
@@ -237,34 +275,37 @@
 
   // ── Check for an existing valid session ───────────────────────────────────────
 
-  async function checkExistingSession() {
-    try {
-      const res = await fetch('/api/me', { credentials: 'same-origin' });
-      if (res.ok) {
-        const data = await res.json();
-        const user = data.user || {};
+  // Call /api/me to restore a valid signed-in session.
 
-        // Back/Home reloads keep every valid session, including the demo seller.
-        updateHeaderUser(user);
-        return true;
-      }
-    } catch (_) { /* network error — fall through to login */ }
-    return false;
+  async function checkExistingSession() {
+    const res = await fetch('/api/me', { credentials: 'same-origin' });
+    if (res.status === 401) return false;
+    if (!res.ok) throw Error('Could not check the current session.');
+    const { user } = await res.json();
+    if (!openStaffPage(user)) updateHeaderUser(user);
+    return true;
   }
 
   // ── Bootstrap ─────────────────────────────────────────────────────────────────
+
+  // Bind controls and prepare data when the page is ready.
 
   async function init() {
     initTabs();
     initLoginForm();
     initRegisterForm();
 
-    const alreadyLoggedIn = await checkExistingSession();
-    if (alreadyLoggedIn) {
-      const overlay = $('login-overlay');
-      if (overlay) overlay.remove();
-      const filters = document.querySelector('.filters');
-      if (filters) filters.removeAttribute('inert');
+    const overlay = $('login-overlay');
+    try {
+      if (await checkExistingSession()) {
+        overlay?.remove();
+        document.querySelector('.filters')?.removeAttribute('inert');
+      } else if (overlay) {
+        overlay.hidden = false;
+      }
+    } catch {
+      const message = $('session-check-error');
+      if (message) message.hidden = false;
     }
   }
 

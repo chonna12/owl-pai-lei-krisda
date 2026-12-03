@@ -1,3 +1,4 @@
+// Check JavaScript syntax and detect leftover debugging statements.
 import { readdirSync, statSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -10,7 +11,7 @@ const targets = [
   join(rootDir, 'backend/src'),
   join(rootDir, 'frontend'),
   join(rootDir, 'scripts'),
-  join(rootDir, 'test')
+  join(rootDir, 'test'),
 ];
 
 function getJsFiles(dir) {

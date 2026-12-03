@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Owl Coin | Owl Pai Lei</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="staff-page wallet-page">
+      <header>
+        <a href="/">← Back to Owl Pai Lei</a>
+        <h1><span aria-hidden="true">&#129689;</span> Owl Coin</h1>
+        <p>One Owl Coin equals 1 THB at checkout. Top-ups and withdrawals are simulated.</p>
+      </header>
+      <p id="wallet-status" role="status">Loading wallet…</p>
+      <section class="staff-card wallet-card" id="wallet" aria-labelledby="wallet-heading">
+        <h2 id="wallet-heading">Available balance</h2>
+        <p class="wallet-balance"
+          ><strong id="wallet-balance" aria-live="polite">0.00</strong> Owl Coin</p
+        >
+        <div class="wallet-actions">
+          <button id="wallet-deposit" type="button" disabled>Top up (Demo)</button>
+          <button id="wallet-withdraw" type="button" disabled>Withdraw (Demo)</button>
+        </div>
+        <p id="wallet-withdraw-hint"></p>
+      </section>
+      <section class="wallet-history">
+        <h2>Recent activity</h2>
+        <ul id="wallet-history"></ul>
+      </section>
+    </main>
+    <dialog
+      class="wallet-card wallet-dialog"
+      id="wallet-dialog"
+      aria-labelledby="wallet-dialog-title"
+    >
+      <form id="wallet-transaction">
+        <h2 id="wallet-dialog-title"></h2>
+        <label>
+          Amount (Owl Coin)
+          <input id="wallet-amount" type="number" min="0.01" step="0.01" required autofocus />
+        </label>
+        <p id="wallet-dialog-error" role="alert"></p>
+        <div class="wallet-actions">
+          <button id="wallet-dialog-cancel" type="button">Cancel</button>
+          <button id="wallet-dialog-confirm" type="submit">Confirm</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="wallet.js" defer></script>
+  </body>
+</html>

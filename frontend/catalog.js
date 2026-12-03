@@ -1,3 +1,4 @@
+// Home page: load products, search, and filter categories through /api/products.
 // Catalog search, category filtering, and result states.
 (function () {
   'use strict';
@@ -15,6 +16,8 @@
   function hasActiveFilters() {
     return Boolean(searchInput.value.trim() || categorySelect.value);
   }
+
+  // Load catalog products using the search and category filters.
 
   async function loadProducts() {
     const search = searchInput.value.trim();
@@ -37,7 +40,7 @@
       const query = params.toString();
       const response = await fetch(`/api/products${query ? `?${query}` : ''}`, {
         signal: controller.signal,
-        credentials: 'same-origin'
+        credentials: 'same-origin',
       });
       if (!response.ok) throw new Error('Catalog request failed');
       const data = await response.json();
@@ -51,7 +54,9 @@
       count.textContent = `${products.length} curated items`;
       status.textContent = products.length
         ? ''
-        : filtered ? 'No products match your search.' : 'No products yet.';
+        : filtered
+          ? 'No products match your search.'
+          : 'No products yet.';
     } catch (error) {
       if (controller.signal.aborted || currentRequestId !== requestId) return;
       status.textContent = 'Could not load products. Check that the backend is running.';
@@ -60,6 +65,8 @@
       if (activeController === controller) activeController = null;
     }
   }
+
+  // Wait briefly after typing before sending a search request.
 
   function scheduleSearch() {
     clearTimeout(debounceTimer);
@@ -71,6 +78,8 @@
     clearButton.hidden = !hasActiveFilters();
     debounceTimer = setTimeout(loadProducts, 300);
   }
+
+  // Bind controls and prepare data when the page is ready.
 
   function init() {
     if (!searchInput || !categorySelect || !clearButton || !status || !count) return;

@@ -1,782 +1,1086 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <!-- Page templates: JavaScript displays the selected template in the main container. -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Owl Pai Lei</title>
+    <link rel="stylesheet" href="styles.css?v=buy-grid-list-1" />
+  </head>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Owl Pai Lei</title>
-  <link rel="stylesheet" href="styles.css?v=buy-grid-list-1">
-</head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="logo" href="/" aria-label="Owl Pai Lei home">
+          <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
+            <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
+            <circle cx="20" cy="30" r="10" fill="#f6ece0" />
+            <circle cx="40" cy="30" r="10" fill="#f6ece0" />
+            <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
+            <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
+            <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
+          </svg>
+          <span class="logo-text">
+            <span class="logo-name">owl pai lei</span>
+            <span class="logo-tag">Curated finds. New stories.</span>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Main"
+          ><a class="nav-link" href="/" aria-current="page">Home</a></nav
+        >
+        <div class="user">
+          <span id="demo-status" class="user-name">Owl Pai Lei</span>
+          <div class="profile-dropdown-wrapper" id="profile-dropdown-wrapper">
+            <span class="avatar" aria-hidden="true">🦉</span>
+            <div
+              class="profile-dropdown-menu"
+              id="profile-dropdown-menu"
+              role="menu"
+              aria-label="Profile options"
+            >
+              <button
+                type="button"
+                class="profile-menu-item"
+                id="menu-your-product"
+                role="menuitem"
+              >
+                <span class="profile-menu-icon" aria-hidden="true">🏷️</span>
+                <span class="profile-menu-label">Your product</span>
+              </button>
+              <button
+                type="button"
+                class="profile-menu-item"
+                id="menu-your-wishlist"
+                role="menuitem"
+              >
+                <span class="profile-menu-icon" aria-hidden="true">🤍</span>
+                <span class="profile-menu-label">Your wishlist</span>
+              </button>
 
-<body>
-  <div class="page">
-    <header class="site-header">
-      <a class="logo" href="/" aria-label="Owl Pai Lei home">
-        <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
-          <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
-          <circle cx="20" cy="30" r="10" fill="#f6ece0" />
-          <circle cx="40" cy="30" r="10" fill="#f6ece0" />
-          <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
-          <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
-          <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
-        </svg>
-        <span class="logo-text">
-          <span class="logo-name">owl pai lei</span>
-          <span class="logo-tag">Curated finds. New stories.</span>
-        </span>
-      </a>
-      <nav class="nav" aria-label="Main"><a class="nav-link" href="/" aria-current="page">Home</a></nav>
-      <div class="user">
-        <span id="demo-status" class="user-name">Owl Pai Lei</span>
-        <div class="profile-dropdown-wrapper" id="profile-dropdown-wrapper">
-          <span class="avatar" aria-hidden="true">🦉</span>
-          <div class="profile-dropdown-menu" id="profile-dropdown-menu" role="menu" aria-label="Profile options">
-            <button type="button" class="profile-menu-item" id="menu-your-product" role="menuitem">
-              <span class="profile-menu-icon" aria-hidden="true">🏷️</span>
-              <span class="profile-menu-label">Your product</span>
-            </button>
-            <button type="button" class="profile-menu-item" id="menu-your-wishlist" role="menuitem">
-              <span class="profile-menu-icon" aria-hidden="true">🤍</span>
-              <span class="profile-menu-label">Your wishlist</span>
-            </button>
-            <button type="button" class="profile-menu-item" id="menu-my-order" role="menuitem">
-              <span class="profile-menu-icon" aria-hidden="true">📦</span>
-              <span class="profile-menu-label">My order</span>
-            </button>
-            <button type="button" class="profile-menu-item" id="menu-verify-identity" role="menuitem">
-              <span class="profile-menu-icon" aria-hidden="true">🪪</span>
-              <span class="profile-menu-label">Verify identity</span>
-            </button>
+              <button
+                type="button"
+                class="profile-menu-item"
+                id="menu-shipping-orders"
+                role="menuitem"
+                hidden
+              >
+                <span class="profile-menu-icon" aria-hidden="true">🚚</span>
+                <span class="profile-menu-label">Shipping Orders</span>
+              </button>
+              <a class="profile-menu-item" href="/owl-coin.html" role="menuitem">
+                <span class="profile-menu-icon" aria-hidden="true">&#129689;</span>
+                <span class="profile-menu-label">Owl Coin</span>
+              </a>
+              <button type="button" class="profile-menu-item" id="menu-my-order" role="menuitem">
+                <span class="profile-menu-icon" aria-hidden="true">📦</span>
+                <span class="profile-menu-label">My order</span>
+              </button>
+              <button
+                type="button"
+                class="profile-menu-item"
+                id="menu-verify-identity"
+                role="menuitem"
+              >
+                <span class="profile-menu-icon" aria-hidden="true">🪪</span>
+                <span class="profile-menu-label">Verify identity</span>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
 
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <span>Owl Pai Lei</span><span class="slash" aria-hidden="true">/</span><span class="here">Home</span>
-    </nav>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <span>Owl Pai Lei</span><span class="slash" aria-hidden="true">/</span
+        ><span class="here">Home</span>
+      </nav>
 
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="hero-eyebrow">A good find has another story.</p>
-        <h1 class="hero-title"><span class="line">Find your next favorite.</span> <span class="line">Or pass one
-            on.</span></h1>
-        <p class="hero-text">Buy and sell pieces you love. A curated catalog, one community, and authenticity checked by
-          Owl.</p>
-        <span class="chip">Clothes, sneakers &amp; accessories</span>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="hero-circle"></span>
-        <span class="hero-tag">Curated by Owl Pai Lei</span>
-        <svg class="hero-shoe" viewBox="0 0 120 70">
-          <use href="#icon-shoe" />
-        </svg>
-      </div>
-    </section>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">A good find has another story.</p>
+          <h1 class="hero-title"
+            ><span class="line">Find your next favorite.</span>
+            <span class="line">Or pass one on.</span></h1
+          >
+          <p class="hero-text"
+            >Buy and sell pieces you love. A curated catalog, one community, and authenticity
+            checked by Owl.</p
+          >
+          <span class="chip">Clothes, sneakers &amp; accessories</span>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-circle"></span>
+          <span class="hero-tag">Curated by Owl Pai Lei</span>
+          <svg class="hero-shoe" viewBox="0 0 120 70">
+            <use href="#icon-shoe" />
+          </svg>
+        </div>
+      </section>
 
-    <section class="catalog">
-      <h2 class="catalog-title">Explore the catalog</h2>
-      <p class="catalog-sub">Find an item, choose your size, then buy or sell.</p>
+      <section class="catalog">
+        <h2 class="catalog-title">Explore the catalog</h2>
+        <p class="catalog-sub">Find an item, choose your size, then buy or sell.</p>
 
-      <div class="filters">
-        <input id="catalog-search" class="search-input" type="search" placeholder="Search products or brands…"
-          aria-label="Search products or brands">
-        <select id="catalog-category" class="category" aria-label="Category">
-          <option value="">All categories</option>
-          <option value="Shoes">Shoes</option>
-          <option value="Clothing">Clothing</option>
-          <option value="Accessories">Accessories</option>
-        </select>
-        <button id="clear-filters" class="clear-filters" type="button" hidden>Clear filters</button>
-        <span id="count" class="count"></span>
-      </div>
+        <div class="filters">
+          <input
+            id="catalog-search"
+            class="search-input"
+            type="search"
+            placeholder="Search products or brands…"
+            aria-label="Search products or brands"
+          />
+          <select id="catalog-category" class="category" aria-label="Category">
+            <option value="">All categories</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Accessories">Accessories</option>
+          </select>
+          <button id="clear-filters" class="clear-filters" type="button" hidden
+            >Clear filters</button
+          >
+          <span id="count" class="count"></span>
+        </div>
 
-      <p id="home-status" class="status" role="status"></p>
-      <ul id="product-grid" class="grid"></ul>
-    </section>
-  </div>
+        <p id="home-status" class="status" role="status"></p>
+        <ul id="product-grid" class="grid"></ul>
+      </section>
+    </div>
 
-  <!-- Line icons reused by the hero and the product cards -->
-  <svg class="sprite" aria-hidden="true" width="0" height="0">
-    <symbol id="icon-shoe" viewBox="0 0 120 70">
-      <path d="M12 48 L18 16 L40 12 L48 26 Q76 30 98 38 Q110 42 110 48 Z" fill="#fbf1e4" stroke="#8a5a3c"
-        stroke-width="2.5" stroke-linejoin="round" />
-      <path d="M8 48 H112 Q114 58 104 58 H16 Q6 58 8 48 Z" fill="#fbf1e4" stroke="#8a5a3c" stroke-width="2.5"
-        stroke-linejoin="round" />
-      <path d="M30 20 L42 34 M40 18 L52 30" stroke="#8a5a3c" stroke-width="2.5" stroke-linecap="round" />
-    </symbol>
-    <symbol id="icon-tee" viewBox="0 0 100 90">
-      <path d="M32 8 L10 22 L20 38 L30 32 V80 H70 V32 L80 38 L90 22 L68 8 Q50 22 32 8 Z" fill="#fbf1e4" stroke="#8a5a3c"
-        stroke-width="2.5" stroke-linejoin="round" />
-      <path d="M40 46 H60 M40 55 H54" stroke="#d9a47c" stroke-width="3" stroke-linecap="round" />
-    </symbol>
-    <symbol id="icon-bag" viewBox="0 0 100 90">
-      <path d="M32 36 V28 Q32 12 50 12 Q68 12 68 28 V36" fill="none" stroke="#8a5a3c" stroke-width="2.5"
-        stroke-linecap="round" />
-      <rect x="12" y="34" width="76" height="46" rx="9" fill="#fbf1e4" stroke="#8a5a3c" stroke-width="2.5" />
-      <path d="M12 50 H88" stroke="#8a5a3c" stroke-width="1.8" />
-      <circle cx="50" cy="55" r="3.5" fill="#d9a47c" stroke="#8a5a3c" stroke-width="1.5" />
-    </symbol>
-  </svg>
+    <!-- Line icons reused by the hero and the product cards -->
+    <svg class="sprite" aria-hidden="true" width="0" height="0">
+      <symbol id="icon-shoe" viewBox="0 0 120 70">
+        <path
+          d="M12 48 L18 16 L40 12 L48 26 Q76 30 98 38 Q110 42 110 48 Z"
+          fill="#fbf1e4"
+          stroke="#8a5a3c"
+          stroke-width="2.5"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M8 48 H112 Q114 58 104 58 H16 Q6 58 8 48 Z"
+          fill="#fbf1e4"
+          stroke="#8a5a3c"
+          stroke-width="2.5"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M30 20 L42 34 M40 18 L52 30"
+          stroke="#8a5a3c"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-tee" viewBox="0 0 100 90">
+        <path
+          d="M32 8 L10 22 L20 38 L30 32 V80 H70 V32 L80 38 L90 22 L68 8 Q50 22 32 8 Z"
+          fill="#fbf1e4"
+          stroke="#8a5a3c"
+          stroke-width="2.5"
+          stroke-linejoin="round"
+        />
+        <path d="M40 46 H60 M40 55 H54" stroke="#d9a47c" stroke-width="3" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-bag" viewBox="0 0 100 90">
+        <path
+          d="M32 36 V28 Q32 12 50 12 Q68 12 68 28 V36"
+          fill="none"
+          stroke="#8a5a3c"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+        <rect
+          x="12"
+          y="34"
+          width="76"
+          height="46"
+          rx="9"
+          fill="#fbf1e4"
+          stroke="#8a5a3c"
+          stroke-width="2.5"
+        />
+        <path d="M12 50 H88" stroke="#8a5a3c" stroke-width="1.8" />
+        <circle cx="50" cy="55" r="3.5" fill="#d9a47c" stroke="#8a5a3c" stroke-width="1.5" />
+      </symbol>
+    </svg>
 
-  <!-- ══════════════════════════════════════════════════════════
+    <!-- ══════════════════════════════════════════════════════════
        ACTION MODAL  — lives in the DOM, shown/hidden by JS
   ══════════════════════════════════════════════════════════ -->
-  <div id="action-modal-overlay" class="modal-overlay" aria-modal="true" role="dialog">
-    <div class="apm-card">
-      <button class="apm-close" id="modal-close-btn" aria-label="Close">✕</button>
+    <div id="action-modal-overlay" class="modal-overlay" aria-modal="true" role="dialog">
+      <div class="apm-card">
+        <button class="apm-close" id="modal-close-btn" aria-label="Close">✕</button>
 
-      <div class="apm-header">
-        <div class="apm-thumb" id="apm-thumb"></div>
-        <div class="apm-header-info">
-          <h3 id="modal-product-title" class="apm-title"></h3>
-          <p id="modal-product-brand" class="apm-brand"></p>
+        <div class="apm-header">
+          <div class="apm-thumb" id="apm-thumb"></div>
+          <div class="apm-header-info">
+            <h3 id="modal-product-title" class="apm-title"></h3>
+            <p id="modal-product-brand" class="apm-brand"></p>
+          </div>
+        </div>
+
+        <div class="apm-divider"></div>
+
+        <div id="modal-market-details" class="apm-listings">
+          <div class="apm-loading">Loading listings…</div>
+        </div>
+
+        <div class="apm-actions">
+          <button id="modal-btn-sell" class="apm-btn apm-btn-sell">
+            <span class="apm-btn-icon">🏷️</span> Sell
+          </button>
+          <button id="modal-btn-buy" class="apm-btn apm-btn-buy">
+            <span class="apm-btn-icon">🛍️</span> Buy
+          </button>
         </div>
       </div>
-
-      <div class="apm-divider"></div>
-
-      <div id="modal-market-details" class="apm-listings">
-        <div class="apm-loading">Loading listings…</div>
-      </div>
-
-      <div class="apm-actions">
-        <button id="modal-btn-sell" class="apm-btn apm-btn-sell">
-          <span class="apm-btn-icon">🏷️</span> Sell
-        </button>
-        <button id="modal-btn-buy" class="apm-btn apm-btn-buy">
-          <span class="apm-btn-icon">🛍️</span> Buy
-        </button>
-      </div>
     </div>
-  </div>
 
-  <!-- ══════════════════════════════════════════════════════════
+    <!-- ══════════════════════════════════════════════════════════
        EDIT OFFER MODAL — lives in the DOM, shown/hidden by JS
   ══════════════════════════════════════════════════════════ -->
-  <div id="edit-offer-modal" class="modal-overlay" aria-modal="true" role="dialog">
-    <div class="modal-card" style="max-width: 440px; text-align: left;">
-      <button class="apm-close" id="edit-modal-close" aria-label="Close">✕</button>
-      <h3 style="font-size: 20px; font-weight: 700; color: #3d2314; margin: 0 0 4px;">Edit product offer</h3>
-      <p id="edit-product-name" style="font-size: 13px; color: var(--muted); margin: 0 0 16px;"></p>
+    <div id="edit-offer-modal" class="modal-overlay" aria-modal="true" role="dialog">
+      <div class="modal-card" style="max-width: 440px; text-align: left;">
+        <button class="apm-close" id="edit-modal-close" aria-label="Close">✕</button>
+        <h3 style="font-size: 20px; font-weight: 700; color: #3d2314; margin: 0 0 4px;"
+          >Edit product offer</h3
+        >
+        <p
+          id="edit-product-name"
+          style="font-size: 13px; color: var(--muted); margin: 0 0 16px;"
+        ></p>
 
-      <form id="edit-offer-form">
-        <div class="sf-field" style="margin-bottom: 14px;">
-          <label class="sf-label" for="edit-offer-variant">Size</label>
-          <select id="edit-offer-variant" class="sf-select" required></select>
-        </div>
+        <form id="edit-offer-form">
+          <div class="sf-field" style="margin-bottom: 14px;">
+            <label class="sf-label" for="edit-offer-variant">Size</label>
+            <select id="edit-offer-variant" class="sf-select" required></select>
+          </div>
 
-        <div class="sf-field" style="margin-bottom: 14px;">
-          <label class="sf-label" for="edit-offer-price">Cost / Asking price (THB)</label>
-          <input id="edit-offer-price" class="sf-input" type="number" step="0.01" min="1" max="99999999" required placeholder="0.00">
-        </div>
+          <div class="sf-field" style="margin-bottom: 14px;">
+            <label class="sf-label" for="edit-offer-price">Cost / Asking price (THB)</label>
+            <input
+              id="edit-offer-price"
+              class="sf-input"
+              type="number"
+              step="0.01"
+              min="1"
+              max="99999999"
+              required
+              placeholder="0.00"
+            />
+          </div>
 
-        <div class="sf-field" style="margin-bottom: 14px;">
-          <label class="sf-label" for="edit-offer-quantity">Quantity</label>
-          <input id="edit-offer-quantity" class="sf-input" type="number" min="1" max="100000" required value="1">
-        </div>
+          <div class="sf-field" style="margin-bottom: 14px;">
+            <label class="sf-label" for="edit-offer-quantity">Quantity</label>
+            <input
+              id="edit-offer-quantity"
+              class="sf-input"
+              type="number"
+              min="1"
+              max="100000"
+              required
+              value="1"
+            />
+          </div>
 
-        <div id="edit-defects-group" class="sf-field" style="margin-bottom: 14px;" hidden>
-          <label class="sf-label" for="edit-offer-defects">Defects</label>
-          <textarea id="edit-offer-defects" class="sf-input" rows="2" placeholder="Describe defects..."></textarea>
-        </div>
+          <div id="edit-defects-group" class="sf-field" style="margin-bottom: 14px;" hidden>
+            <label class="sf-label" for="edit-offer-defects">Defects</label>
+            <textarea
+              id="edit-offer-defects"
+              class="sf-input"
+              rows="2"
+              placeholder="Describe defects..."
+            ></textarea>
+          </div>
 
-        <div class="sf-field" style="margin-bottom: 14px;">
-          <label class="sf-label" for="edit-offer-notes">Notes (optional)</label>
-          <textarea id="edit-offer-notes" class="sf-input" rows="2" placeholder="Condition notes..."></textarea>
-        </div>
+          <div class="sf-field" style="margin-bottom: 14px;">
+            <label class="sf-label" for="edit-offer-notes">Notes (optional)</label>
+            <textarea
+              id="edit-offer-notes"
+              class="sf-input"
+              rows="2"
+              placeholder="Condition notes..."
+            ></textarea>
+          </div>
 
-        <p id="edit-offer-error" class="login-error" role="alert" hidden></p>
+          <p id="edit-offer-error" class="login-error" role="alert" hidden></p>
 
-        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px;">
-          <button type="button" id="edit-offer-cancel" class="sf-cancel-btn" style="padding: 10px 18px;">Cancel</button>
-          <button type="submit" id="edit-offer-save" class="sf-submit-btn" style="padding: 10px 22px;">Save changes</button>
-        </div>
-      </form>
+          <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px;">
+            <button
+              type="button"
+              id="edit-offer-cancel"
+              class="sf-cancel-btn"
+              style="padding: 10px 18px;"
+              >Cancel</button
+            >
+            <button
+              type="submit"
+              id="edit-offer-save"
+              class="sf-submit-btn"
+              style="padding: 10px 22px;"
+              >Save changes</button
+            >
+          </div>
+        </form>
+      </div>
     </div>
-  </div>
 
-  <!-- ══════════════════════════════════════════════════════════
+    <!-- ══════════════════════════════════════════════════════════
        PAGE TEMPLATES  — cloned by JS, never rendered directly
   ══════════════════════════════════════════════════════════ -->
 
-  <!-- Sell Form -->
-  <template id="tpl-sell-form">
-    <div class="sf-page">
-      <header class="sf-header">
-        <a class="logo" href="/" aria-label="Owl Pai Lei home">
-          <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
-            <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
-            <circle cx="20" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="40" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
-            <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
-            <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
-          </svg>
-          <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
-        </a>
-        <button id="sf-cancel" class="sf-cancel-btn">✕ Cancel</button>
-      </header>
+    <!-- Sell Form -->
+    <!-- Sell page: enter size, price, quantity, and photos; handled by approve.js. -->
 
-      <div class="sf-progress">
-        <span class="sf-progress-step sf-step-done">Product</span>
-        <span class="sf-progress-arrow">›</span>
-        <span class="sf-progress-step sf-step-active">Listing details</span>
-        <span class="sf-progress-arrow">›</span>
-        <span class="sf-progress-step">Review</span>
-      </div>
+    <template id="tpl-sell-form">
+      <div class="sf-page">
+        <header class="sf-header">
+          <a class="logo" href="/" aria-label="Owl Pai Lei home">
+            <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
+              <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
+              <circle cx="20" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="40" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
+              <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
+              <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
+            </svg>
+            <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
+          </a>
+          <button id="sf-cancel" class="sf-cancel-btn">✕ Cancel</button>
+        </header>
 
-      <div class="sf-card">
-        <div class="sf-product-chip">
-          <div class="sf-chip-thumb"></div>
-          <div class="sf-chip-info">
-            <span class="sf-chip-name" id="sf-product-name"></span>
-            <span class="sf-chip-brand" id="sf-product-brand"></span>
-          </div>
+        <div class="sf-progress">
+          <span class="sf-progress-step sf-step-done">Product</span>
+          <span class="sf-progress-arrow">›</span>
+          <span class="sf-progress-step sf-step-active">Listing details</span>
+          <span class="sf-progress-arrow">›</span>
+          <span class="sf-progress-step">Review</span>
         </div>
 
-        <div class="sf-divider"></div>
-
-        <p class="sf-section-label">Condition</p>
-        <div class="sf-tabs">
-          <button type="button" id="tab-new" class="sf-tab sf-tab-active">✨ First hand</button>
-          <button type="button" id="tab-used" class="sf-tab">🔄 Second hand</button>
-        </div>
-
-        <form id="offer-form" class="sf-form">
-
-          <div class="sf-field">
-            <label class="sf-label" for="form-photos">Product photos (up to 3)</label>
-            <label class="sf-photo-drop" for="form-photos">
-              <span class="sf-photo-drop-inner"><span class="sf-photo-icon">📷</span><span class="sf-photo-text">Choose
-                  item photos</span><span class="sf-photo-sub">JPG · PNG · WebP · up to 2 MB each</span></span>
-              <input id="form-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-            </label>
-            <div id="photo-previews" class="sf-photo-previews"></div>
-          </div>
-
-          <div class="sf-field">
-            <label class="sf-label" for="form-variant">Variant / Size</label>
-            <div class="sf-select-wrap">
-              <select id="form-variant" class="sf-select" required disabled>
-                <option value="">Loading sizes…</option>
-              </select>
-            </div>
-            <p id="sf-variant-status" class="sf-variant-status" role="status">Loading available sizes…</p>
-            <button type="button" id="sf-retry-variants" class="sf-cancel-btn" hidden>Retry loading sizes</button>
-          </div>
-
-          <div class="sf-field">
-            <label class="sf-label" for="form-price">Asking price</label>
-            <div class="sf-input-wrap">
-              <span class="sf-input-prefix">THB</span>
-              <input type="number" id="form-price" class="sf-input sf-input-prefix-pad" placeholder="0.00" min="1"
-                step="0.01" required>
-            </div>
-          </div>
-
-          <div class="sf-field"><label class="sf-label" for="form-quantity">Quantity</label><input type="number"
-              id="form-quantity" class="sf-input" min="1" max="100000" step="1" value="1" required></div>
-          <div class="sf-field"><label class="sf-label" for="form-notes">Additional notes (optional)</label><textarea
-              id="form-notes" class="sf-textarea" maxlength="2000"></textarea></div>
-          <div id="used-fields" class="sf-field" hidden>
-            <label class="sf-label" for="form-defects">Condition details</label>
-            <textarea id="form-defects" class="sf-textarea" maxlength="2000"
-              placeholder="Describe any wear, scuffs, missing items, included receipt…"></textarea>
-          </div>
-
-          <p id="sf-error" class="sf-error" role="alert"></p>
-          <button type="submit" id="sf-submit" class="sf-submit-btn">
-            Confirm listing →
-          </button>
-
-        </form>
-      </div>
-    </div>
-  </template>
-
-  <!-- Pending Approval -->
-  <template id="tpl-pending">
-    <div class="pa-page">
-      <header class="sf-header">
-        <a class="logo" href="/" aria-label="Owl Pai Lei home">
-          <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
-            <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
-            <circle cx="20" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="40" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
-            <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
-            <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
-          </svg>
-          <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
-        </a>
-      </header>
-      <div class="pa-center">
-        <div class="pa-card">
-          <div class="pa-owl-emoji">🦉</div>
-          <h2 class="pa-title">Pending</h2>
-          <span class="pa-badge">Approval</span>
-          <p class="pa-sub">Our team is checking your listing.</p>
-          <div class="pa-actions">
-            <button id="pa-view-orders" class="pa-btn-outline">View my orders</button>
-            <button id="pa-home" class="pa-btn-primary">Back to home</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </template>
-
-  <!-- My Sell Orders -->
-  <template id="tpl-my-orders">
-    <div class="mo-page">
-      <header class="sf-header">
-        <a class="logo" href="/" aria-label="Owl Pai Lei home">
-          <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
-            <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
-            <circle cx="20" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="40" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
-            <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
-            <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
-          </svg>
-          <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
-        </a>
-        <button id="mo-back" class="sf-cancel-btn">← Back</button>
-      </header>
-      <div class="mo-container">
-        <h2 class="mo-title">My sell orders</h2>
-        <div id="mo-list" class="mo-list">
-          <div class="mo-loading">Loading your orders…</div>
-        </div>
-      </div>
-    </div>
-  </template>
-
-  <!-- Your Wishlist -->
-  <template id="tpl-wishlist">
-    <div class="wl-page">
-      <header class="sf-header">
-        <a class="logo" href="/" aria-label="Owl Pai Lei home">
-          <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
-            <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
-            <circle cx="20" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="40" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
-            <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
-            <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
-          </svg>
-          <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
-        </a>
-        <button id="wl-back" class="sf-cancel-btn">← Back</button>
-      </header>
-      <div class="wl-container">
-        <div class="wl-header-bar">
-          <h2 class="mo-title">Your wishlist</h2>
-          <span id="wl-count-badge" class="wl-count-badge"></span>
-        </div>
-        <p class="catalog-sub" id="wl-sub">Items you've saved to your wishlist.</p>
-        <div id="wl-loading" class="mo-loading">Loading your wishlist…</div>
-        <ul id="wl-grid" class="grid"></ul>
-        <div id="wl-empty" class="wl-empty" hidden>
-          <span class="wl-empty-icon">🤍</span>
-          <h3 class="wl-empty-title">Your wishlist is empty</h3>
-          <p class="wl-empty-text">You haven't saved any items yet. Explore the catalog and click the heart icon on any
-            product to save it here.</p>
-          <button id="wl-empty-explore" class="btn-primary" type="button">Explore catalog</button>
-        </div>
-      </div>
-    </div>
-  </template>
-
-  <!-- Buy Page -->
-  <template id="tpl-buy">
-    <div class="bp-page">
-      <header class="sf-header">
-        <a class="logo" href="/" aria-label="Owl Pai Lei home">
-          <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
-            <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
-            <circle cx="20" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="40" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
-            <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
-            <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
-          </svg>
-          <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
-        </a>
-        <button id="bp-cancel" class="sf-cancel-btn">← Back</button>
-      </header>
-
-      <div class="sf-card bp-container">
-        <!-- Top product info matching the user's screenshot -->
-        <div class="bp-product-header">
-          <div class="bp-header-thumb" id="bp-chip-thumb"></div>
-          <div class="bp-header-info">
-            <h2 class="bp-header-title" id="bp-product-name"></h2>
-            <p class="bp-header-sub" id="bp-product-brand"></p>
-          </div>
-        </div>
-
-        <div class="sf-divider" style="margin: 14px 0 16px;"></div>
-
-        <p class="sf-section-label">Condition</p>
-        <div class="sf-tabs" style="margin-bottom: 16px;">
-          <button type="button" id="tab-buy-new" class="sf-tab sf-tab-active">✨ One hand</button>
-          <button type="button" id="tab-buy-used" class="sf-tab">🔄 Second hand</button>
-        </div>
-
-        <div class="bp-size-grid-header">
-          <span class="bp-size-grid-title" id="bp-queue-title">Select Size</span>
-          <span class="bp-size-grid-hint" id="bp-queue-hint">Price shown is for the first seller in queue</span>
-        </div>
-
-        <!-- 3-Column Size Card Grid (Matching User Screenshot) -->
-        <div id="bp-size-grid" class="bp-size-grid"></div>
-
-        <!-- Selected Size Details & Purchase Action -->
-        <div id="bp-selection-panel" class="bp-selection-panel" hidden>
-          <div class="bp-selection-info">
-            <div class="bp-selection-main">
-              <span class="bp-selection-size" id="bp-sel-size"></span>
-              <span class="bp-selection-badge" id="bp-sel-badge">Ready to Buy</span>
-            </div>
-            <div class="bp-selection-price" id="bp-sel-price"></div>
-          </div>
-          <p class="bp-selection-notes" id="bp-sel-notes"></p>
-          <button type="button" id="bp-btn-confirm-buy" class="bp-btn-buy">
-            Buy Now →
-          </button>
-        </div>
-
-        <!-- Detailed queue / pieces list container (for multiple second-hand items if needed) -->
-        <div id="bp-listings-container" class="bp-listings-container" style="margin-top: 16px;" hidden></div>
-
-        <div id="bp-listings-empty" class="mo-empty bp-empty-box" hidden>
-          <span class="bp-empty-icon">🏷️</span>
-          <p class="bp-empty-title" id="bp-empty-title">No listings available</p>
-          <p class="bp-empty-sub">Be the first seller to list this item!</p>
-        </div>
-      </div>
-    </div>
-  </template>
-
-  <!-- Order Confirmation (Pay or Cancel) -->
-  <template id="tpl-order-confirmation">
-    <div class="bp-page">
-      <header class="sf-header">
-        <a class="logo" href="/" aria-label="Owl Pai Lei home">
-          <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
-            <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
-            <circle cx="20" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="40" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
-            <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
-            <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
-          </svg>
-          <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
-        </a>
-        <button id="bp-order-back" class="sf-cancel-btn">Back to catalog</button>
-      </header>
-
-      <div class="sf-card bp-order-card">
-        <div class="bp-order-icon" aria-hidden="true">🛍️</div>
-        <h2 class="bp-order-title">Order Placed</h2>
-        <p class="bp-order-subtitle" id="bp-order-number"></p>
-
-        <div class="bp-order-summary-box">
-          <div class="sf-product-chip bp-order-chip">
-            <div class="sf-chip-thumb" id="bp-order-thumb"></div>
+        <div class="sf-card">
+          <div class="sf-product-chip">
+            <div class="sf-chip-thumb"></div>
             <div class="sf-chip-info">
-              <span class="sf-chip-name" id="bp-order-product-name"></span>
-              <span class="sf-chip-brand" id="bp-order-product-meta"></span>
-              <span class="bp-order-condition" id="bp-order-condition"></span>
+              <span class="sf-chip-name" id="sf-product-name"></span>
+              <span class="sf-chip-brand" id="sf-product-brand"></span>
             </div>
           </div>
 
-          <div class="bp-order-total-row">
-            <span>Total Price</span>
-            <span class="bp-order-total-price" id="bp-order-price"></span>
-          </div>
-        </div>
+          <div class="sf-divider"></div>
 
-        <div id="bp-status-box" class="bp-status-container">
-          <span class="bp-status-badge bp-status-pending">⏳ Pending payment</span>
-        </div>
-
-        <!-- Pay or Cancel buttons -->
-        <div id="bp-actions" class="bp-order-actions">
-          <button type="button" id="btn-order-pay" class="bp-btn bp-btn-pay">
-            💳 Pay
-          </button>
-          <button type="button" id="btn-order-cancel" class="bp-btn bp-btn-cancel">
-            ✕ Cancel
-          </button>
-        </div>
-
-        <!-- Post-action buttons after Pay or Cancel -->
-        <div id="bp-post-actions" class="bp-order-post-actions" hidden>
-          <button type="button" id="btn-go-my-orders" class="bp-btn bp-btn-primary">
-            📦 View My Orders
-          </button>
-          <button type="button" id="btn-go-home" class="bp-btn bp-btn-outline">
-            Back to Catalog
-          </button>
-        </div>
-      </div>
-    </div>
-  </template>
-
-  <!-- My Orders Page (Buyer) -->
-  <template id="tpl-buyer-orders">
-    <div class="mo-page">
-      <header class="sf-header">
-        <a class="logo" href="/" aria-label="Owl Pai Lei home">
-          <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
-            <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
-            <circle cx="20" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="40" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
-            <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
-            <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
-          </svg>
-          <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
-        </a>
-        <button id="bo-back" class="sf-cancel-btn">← Back</button>
-      </header>
-      <div class="mo-container">
-        <h2 class="mo-title">My order</h2>
-        <p class="catalog-sub" style="margin-top:-14px;margin-bottom:20px;">Products you have ordered.</p>
-        <div id="bo-list" class="mo-list">
-          <div class="mo-loading">Loading your orders…</div>
-        </div>
-        <div id="bo-empty" class="mo-empty" hidden>
-          <span class="bp-empty-icon">📦</span>
-          <p class="bp-empty-title">You have no orders yet</p>
-          <p class="bp-empty-sub">Browse our catalog and buy pieces you love.</p>
-          <button id="bo-empty-explore" class="btn-primary" type="button">Explore catalog</button>
-        </div>
-      </div>
-    </div>
-  </template>
-
-  <!-- Verify Identity for Sell -->
-  <template id="tpl-verify-identity">
-    <div class="sf-page">
-      <header class="sf-header">
-        <a class="logo" href="/" aria-label="Owl Pai Lei home">
-          <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
-            <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
-            <circle cx="20" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="40" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
-            <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
-            <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
-          </svg>
-          <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
-        </a>
-        <button id="vi-back" class="sf-cancel-btn">← Back</button>
-      </header>
-
-      <div class="sf-progress">
-        <span class="sf-progress-step sf-step-done">Profile</span>
-        <span class="sf-progress-arrow">›</span>
-        <span class="sf-progress-step sf-step-active">Verify identity for sell</span>
-        <span class="sf-progress-arrow">›</span>
-        <span class="sf-progress-step">Waiting approve</span>
-      </div>
-
-      <div class="sf-card vi-card">
-        <div class="vi-header-box">
-          <div class="vi-icon-bubble">🪪</div>
-          <h2 class="vi-title">Verify identity for sell</h2>
-          <p class="vi-subtitle">Please upload a picture of your ID card to verify your identity and unlock seller
-            features.</p>
-        </div>
-
-        <form id="verify-identity-form" class="sf-form" novalidate>
-          <div class="sf-field">
-            <label class="sf-label" for="vi-idcard-input">User ID Card Picture <span
-                class="vi-required">*</span></label>
-            <label class="sf-photo-drop vi-dropzone" for="vi-idcard-input" id="vi-dropzone">
-              <span class="sf-photo-drop-inner">
-                <span class="sf-photo-icon">🪪</span>
-                <span class="sf-photo-text">Upload ID card picture</span>
-                <span class="sf-photo-sub">JPG · PNG · WebP · up to 5 MB</span>
-              </span>
-              <input id="vi-idcard-input" type="file" accept="image/jpeg,image/png,image/webp" required
-                style="display:none;">
-            </label>
-            <div id="vi-preview-area" class="vi-preview-area" hidden></div>
+          <p class="sf-section-label">Condition</p>
+          <div class="sf-tabs">
+            <button type="button" id="tab-new" class="sf-tab sf-tab-active">✨ First hand</button>
+            <button type="button" id="tab-used" class="sf-tab">🔄 Second hand</button>
           </div>
 
-          <div class="vi-security-notice">
-            <span class="vi-lock-icon">🔒</span>
-            <span>Your identification data is encrypted and securely stored for seller verification only.</span>
-          </div>
+          <form id="offer-form" class="sf-form">
+            <div class="sf-field">
+              <label class="sf-label" for="form-photos">Product photos (up to 3)</label>
+              <label class="sf-photo-drop" for="form-photos">
+                <span class="sf-photo-drop-inner"
+                  ><span class="sf-photo-icon">📷</span
+                  ><span class="sf-photo-text">Choose item photos</span
+                  ><span class="sf-photo-sub">JPG · PNG · WebP · up to 2 MB each</span></span
+                >
+                <input
+                  id="form-photos"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                />
+              </label>
+              <div id="photo-previews" class="sf-photo-previews"></div>
+            </div>
 
-          <p id="vi-error" class="sf-error" role="alert" style="margin-top:10px;"></p>
-          <button type="submit" id="vi-submit" class="sf-submit-btn" style="margin-top:16px;">
-            Submit ID card for verification →
-          </button>
-        </form>
+            <div class="sf-field">
+              <label class="sf-label" for="form-variant">Variant / Size</label>
+              <div class="sf-select-wrap">
+                <select id="form-variant" class="sf-select" required disabled>
+                  <option value="">Loading sizes…</option>
+                </select>
+              </div>
+              <p id="sf-variant-status" class="sf-variant-status" role="status"
+                >Loading available sizes…</p
+              >
+              <button type="button" id="sf-retry-variants" class="sf-cancel-btn" hidden
+                >Retry loading sizes</button
+              >
+            </div>
+
+            <div class="sf-field">
+              <label class="sf-label" for="form-price">Asking price</label>
+              <div class="sf-input-wrap">
+                <span class="sf-input-prefix">THB</span>
+                <input
+                  type="number"
+                  id="form-price"
+                  class="sf-input sf-input-prefix-pad"
+                  placeholder="0.00"
+                  min="1"
+                  step="0.01"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="sf-field"
+              ><label class="sf-label" for="form-quantity">Quantity</label
+              ><input
+                type="number"
+                id="form-quantity"
+                class="sf-input"
+                min="1"
+                max="100000"
+                step="1"
+                value="1"
+                required
+            /></div>
+            <div class="sf-field"
+              ><label class="sf-label" for="form-notes">Additional notes (optional)</label
+              ><textarea id="form-notes" class="sf-textarea" maxlength="2000"></textarea>
+            </div>
+            <div id="used-fields" class="sf-field" hidden>
+              <label class="sf-label" for="form-defects">Condition details</label>
+              <textarea
+                id="form-defects"
+                class="sf-textarea"
+                maxlength="2000"
+                placeholder="Describe any wear, scuffs, missing items, included receipt…"
+              ></textarea>
+            </div>
+
+            <p id="sf-error" class="sf-error" role="alert"></p>
+            <button type="submit" id="sf-submit" class="sf-submit-btn"> Confirm listing → </button>
+          </form>
+        </div>
       </div>
-    </div>
-  </template>
+    </template>
 
-  <!-- Waiting Approve (Identity Verification) -->
-  <template id="tpl-waiting-approve">
-    <div class="pa-page">
-      <header class="sf-header">
-        <a class="logo" href="/" aria-label="Owl Pai Lei home">
-          <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
-            <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
-            <circle cx="20" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="40" cy="30" r="10" fill="#f6ece0" />
-            <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
-            <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
-            <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
-          </svg>
-          <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
-        </a>
-        <button id="vi-header-home" class="sf-cancel-btn">Back to home</button>
-      </header>
-      <div class="pa-center">
-        <div class="pa-card">
-          <div class="pa-owl-emoji">🦉</div>
-          <h2 class="pa-title">Waiting Approve</h2>
-          <span class="pa-badge">Pending Verification</span>
-          <p class="pa-sub">Your ID card picture has been received. Our team is verifying your identity for selling.</p>
-          <div class="pa-actions">
-            <button id="vi-waiting-home" class="pa-btn-primary">Back to home</button>
+    <!-- Pending Approval -->
+    <!-- Listing submitted and waiting for approval. -->
+
+    <template id="tpl-pending">
+      <div class="pa-page">
+        <header class="sf-header">
+          <a class="logo" href="/" aria-label="Owl Pai Lei home">
+            <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
+              <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
+              <circle cx="20" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="40" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
+              <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
+              <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
+            </svg>
+            <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
+          </a>
+        </header>
+        <div class="pa-center">
+          <div class="pa-card">
+            <div class="pa-owl-emoji">🦉</div>
+            <h2 class="pa-title">Pending</h2>
+            <span class="pa-badge">Approval</span>
+            <p class="pa-sub">Our team is checking your listing.</p>
+            <div class="pa-actions">
+              <button id="pa-view-orders" class="pa-btn-outline">View my orders</button>
+              <button id="pa-home" class="pa-btn-primary">Back to home</button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </template>
+    </template>
 
-  <!-- ══════════════════════════════════════════════════════════
+    <!-- My Sell Orders -->
+    <!-- Seller listings page; approve.js loads the current statuses. -->
+
+    <template id="tpl-my-orders">
+      <div class="mo-page">
+        <header class="sf-header">
+          <a class="logo" href="/" aria-label="Owl Pai Lei home">
+            <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
+              <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
+              <circle cx="20" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="40" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
+              <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
+              <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
+            </svg>
+            <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
+          </a>
+          <button id="mo-back" class="sf-cancel-btn">← Back</button>
+        </header>
+        <div class="mo-container">
+          <h2 class="mo-title">My sell orders</h2>
+          <div id="mo-list" class="mo-list">
+            <div class="mo-loading">Loading your orders…</div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- Your Wishlist -->
+    <!-- Saved-products page rendered by manage.js. -->
+
+    <template id="tpl-wishlist">
+      <div class="wl-page">
+        <header class="sf-header">
+          <a class="logo" href="/" aria-label="Owl Pai Lei home">
+            <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
+              <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
+              <circle cx="20" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="40" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
+              <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
+              <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
+            </svg>
+            <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
+          </a>
+          <button id="wl-back" class="sf-cancel-btn">← Back</button>
+        </header>
+        <div class="wl-container">
+          <div class="wl-header-bar">
+            <h2 class="mo-title">Your wishlist</h2>
+            <span id="wl-count-badge" class="wl-count-badge"></span>
+          </div>
+          <p class="catalog-sub" id="wl-sub">Items you've saved to your wishlist.</p>
+          <div id="wl-loading" class="mo-loading">Loading your wishlist…</div>
+          <ul id="wl-grid" class="grid"></ul>
+          <div id="wl-empty" class="wl-empty" hidden>
+            <span class="wl-empty-icon">🤍</span>
+            <h3 class="wl-empty-title">Your wishlist is empty</h3>
+            <p class="wl-empty-text"
+              >You haven't saved any items yet. Explore the catalog and click the heart icon on any
+              product to save it here.</p
+            >
+            <button id="wl-empty-explore" class="btn-primary" type="button">Explore catalog</button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- Buy Page -->
+    <!-- Purchase page: first-hand sizes and individual used offers, handled by buy.js. -->
+
+    <template id="tpl-buy">
+      <div class="bp-page">
+        <header class="sf-header">
+          <a class="logo" href="/" aria-label="Owl Pai Lei home">
+            <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
+              <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
+              <circle cx="20" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="40" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
+              <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
+              <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
+            </svg>
+            <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
+          </a>
+          <button id="bp-cancel" class="sf-cancel-btn">← Back</button>
+        </header>
+
+        <div class="sf-card bp-container">
+          <!-- Top product info matching the user's screenshot -->
+          <div class="bp-product-header">
+            <div class="bp-header-thumb" id="bp-chip-thumb"></div>
+            <div class="bp-header-info">
+              <h2 class="bp-header-title" id="bp-product-name"></h2>
+              <p class="bp-header-sub" id="bp-product-brand"></p>
+            </div>
+          </div>
+
+          <div class="sf-divider" style="margin: 14px 0 16px;"></div>
+
+          <p class="sf-section-label">Condition</p>
+          <div class="sf-tabs" style="margin-bottom: 16px;">
+            <button type="button" id="tab-buy-new" class="sf-tab sf-tab-active">✨ One hand</button>
+            <button type="button" id="tab-buy-used" class="sf-tab">🔄 Second hand</button>
+          </div>
+
+          <div class="bp-size-grid-header">
+            <span class="bp-size-grid-title" id="bp-queue-title">Select Size</span>
+            <span class="bp-size-grid-hint" id="bp-queue-hint"
+              >Price shown is for the first seller in queue</span
+            >
+          </div>
+
+          <!-- 3-Column Size Card Grid (Matching User Screenshot) -->
+          <div id="bp-size-grid" class="bp-size-grid"></div>
+
+          <!-- Selected Size Details & Purchase Action -->
+          <div id="bp-selection-panel" class="bp-selection-panel" hidden>
+            <div class="bp-selection-info">
+              <div class="bp-selection-main">
+                <span class="bp-selection-size" id="bp-sel-size"></span>
+                <span class="bp-selection-badge" id="bp-sel-badge">Ready to Buy</span>
+              </div>
+              <div class="bp-selection-price" id="bp-sel-price"></div>
+            </div>
+            <p class="bp-selection-notes" id="bp-sel-notes"></p>
+            <button type="button" id="bp-btn-confirm-buy" class="bp-btn-buy"> Buy Now → </button>
+          </div>
+
+          <!-- Detailed queue / pieces list container (for multiple second-hand items if needed) -->
+          <div
+            id="bp-listings-container"
+            class="bp-listings-container"
+            style="margin-top: 16px;"
+            hidden
+          ></div>
+
+          <div id="bp-listings-empty" class="mo-empty bp-empty-box" hidden>
+            <span class="bp-empty-icon">🏷️</span>
+            <p class="bp-empty-title" id="bp-empty-title">No listings available</p>
+            <p class="bp-empty-sub">Be the first seller to list this item!</p>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- Order Confirmation (Pay or Cancel) -->
+    <!-- Order summary and simulated payment, handled by buy.js. -->
+
+    <template id="tpl-order-confirmation">
+      <div class="bp-page">
+        <header class="sf-header">
+          <a class="logo" href="/" aria-label="Owl Pai Lei home">
+            <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
+              <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
+              <circle cx="20" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="40" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
+              <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
+              <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
+            </svg>
+            <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
+          </a>
+          <button id="bp-order-back" class="sf-cancel-btn">Back to catalog</button>
+        </header>
+
+        <div class="sf-card bp-order-card">
+          <div class="bp-order-icon" aria-hidden="true">🛍️</div>
+          <h2 class="bp-order-title">Order Placed</h2>
+          <p class="bp-order-subtitle" id="bp-order-number"></p>
+
+          <div class="bp-order-summary-box">
+            <div class="sf-product-chip bp-order-chip">
+              <div class="sf-chip-thumb" id="bp-order-thumb"></div>
+              <div class="sf-chip-info">
+                <span class="sf-chip-name" id="bp-order-product-name"></span>
+                <span class="sf-chip-brand" id="bp-order-product-meta"></span>
+                <span class="bp-order-condition" id="bp-order-condition"></span>
+              </div>
+            </div>
+
+            <div class="bp-order-total-row">
+              <span>Total Price</span>
+              <span class="bp-order-total-price" id="bp-order-price"></span>
+            </div>
+          </div>
+
+          <div id="bp-status-box" class="bp-status-container">
+            <span class="bp-status-badge bp-status-pending">⏳ Pending payment</span>
+          </div>
+
+          <!-- Pay or Cancel buttons -->
+          <div id="bp-actions" class="bp-order-actions">
+            <button type="button" id="btn-order-pay" class="bp-btn bp-btn-pay"
+              >Pay with Owl Coin</button
+            ><a href="/owl-coin.html" target="_blank" rel="noopener">Open Owl Coin wallet</a>
+            <button type="button" id="btn-order-cancel" class="bp-btn bp-btn-cancel">
+              ✕ Cancel
+            </button>
+          </div>
+
+          <!-- Post-action buttons after Pay or Cancel -->
+          <div id="bp-post-actions" class="bp-order-post-actions" hidden>
+            <button type="button" id="btn-go-my-orders" class="bp-btn bp-btn-primary">
+              📦 View My Orders
+            </button>
+            <button type="button" id="btn-go-home" class="bp-btn bp-btn-outline">
+              Back to Catalog
+            </button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- My Orders Page (Buyer) -->
+    <!-- Purchase history and order statuses, handled by buy.js. -->
+
+    <template id="tpl-shipping-orders">
+      <main class="staff-page">
+        <a href="/">← Back to catalog</a>
+        <h1>Shipping Orders</h1>
+        <p>Track purchases of your listings and send paid orders to QC.</p>
+        <button id="so-refresh" type="button">Refresh status</button>
+        <section id="so-list" aria-live="polite">Loading orders…</section>
+      </main>
+    </template>
+
+    <template id="tpl-buyer-orders">
+      <div class="mo-page">
+        <header class="sf-header">
+          <a class="logo" href="/" aria-label="Owl Pai Lei home">
+            <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
+              <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
+              <circle cx="20" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="40" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
+              <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
+              <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
+            </svg>
+            <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
+          </a>
+          <button id="bo-back" class="sf-cancel-btn">← Back</button>
+        </header>
+        <div class="mo-container">
+          <h2 class="mo-title">My order</h2>
+          <p class="catalog-sub" style="margin-top:-14px;margin-bottom:20px;"
+            >Products you have ordered.</p
+          >
+          <button id="bo-refresh" type="button" class="sf-cancel-btn">Refresh status</button>
+          <div id="bo-list" class="mo-list">
+            <div class="mo-loading">Loading your orders…</div>
+          </div>
+          <div id="bo-empty" class="mo-empty" hidden>
+            <span class="bp-empty-icon">📦</span>
+            <p class="bp-empty-title">You have no orders yet</p>
+            <p class="bp-empty-sub">Browse our catalog and buy pieces you love.</p>
+            <button id="bo-empty-explore" class="btn-primary" type="button">Explore catalog</button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- Verify Identity for Sell -->
+    <!-- Seller verification form; identity.js currently stores UI status locally. -->
+
+    <template id="tpl-verify-identity">
+      <div class="sf-page">
+        <header class="sf-header">
+          <a class="logo" href="/" aria-label="Owl Pai Lei home">
+            <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
+              <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
+              <circle cx="20" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="40" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
+              <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
+              <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
+            </svg>
+            <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
+          </a>
+          <button id="vi-back" class="sf-cancel-btn">← Back</button>
+        </header>
+
+        <div class="sf-progress">
+          <span class="sf-progress-step sf-step-done">Profile</span>
+          <span class="sf-progress-arrow">›</span>
+          <span class="sf-progress-step sf-step-active">Verify identity for sell</span>
+          <span class="sf-progress-arrow">›</span>
+          <span class="sf-progress-step">Waiting approve</span>
+        </div>
+
+        <div class="sf-card vi-card">
+          <div class="vi-header-box">
+            <div class="vi-icon-bubble">🪪</div>
+            <h2 class="vi-title">Verify identity for sell</h2>
+            <p class="vi-subtitle"
+              >Please upload a picture of your ID card to verify your identity and unlock seller
+              features.</p
+            >
+          </div>
+
+          <form id="verify-identity-form" class="sf-form" novalidate>
+            <div class="sf-field">
+              <label class="sf-label" for="vi-idcard-input"
+                >User ID Card Picture <span class="vi-required">*</span></label
+              >
+              <label class="sf-photo-drop vi-dropzone" for="vi-idcard-input" id="vi-dropzone">
+                <span class="sf-photo-drop-inner">
+                  <span class="sf-photo-icon">🪪</span>
+                  <span class="sf-photo-text">Upload ID card picture</span>
+                  <span class="sf-photo-sub">JPG · PNG · WebP · up to 2 MB</span>
+                </span>
+                <input
+                  id="vi-idcard-input"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  required
+                  style="display:none;"
+                />
+              </label>
+              <div id="vi-preview-area" class="vi-preview-area" hidden></div>
+            </div>
+
+            <div class="vi-security-notice">
+              <span class="vi-lock-icon">🔒</span>
+              <span
+                >Your identification data is encrypted and securely stored for seller verification
+                only.</span
+              >
+            </div>
+
+            <p id="vi-error" class="sf-error" role="alert" style="margin-top:10px;"></p>
+            <button type="submit" id="vi-submit" class="sf-submit-btn" style="margin-top:16px;">
+              Submit ID card for verification →
+            </button>
+          </form>
+        </div>
+      </div>
+    </template>
+
+    <!-- Waiting Approve (Identity Verification) -->
+    <!-- Pending verification page handled by identity.js. -->
+
+    <template id="tpl-waiting-approve">
+      <div class="pa-page">
+        <header class="sf-header">
+          <a class="logo" href="/" aria-label="Owl Pai Lei home">
+            <svg class="owl" viewBox="0 0 60 56" aria-hidden="true">
+              <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
+              <circle cx="20" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="40" cy="30" r="10" fill="#f6ece0" />
+              <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
+              <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
+              <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
+            </svg>
+            <span class="logo-text"><span class="logo-name">owl pai lei</span></span>
+          </a>
+          <button id="vi-header-home" class="sf-cancel-btn">Back to home</button>
+        </header>
+        <div class="pa-center">
+          <div class="pa-card">
+            <div class="pa-owl-emoji">🦉</div>
+            <h2 class="pa-title">Waiting Approve</h2>
+            <span class="pa-badge">Pending Verification</span>
+            <p class="pa-sub"
+              >Your ID card picture has been received. Our team is verifying your identity for
+              selling.</p
+            >
+            <div class="pa-actions">
+              <button id="vi-waiting-home" class="pa-btn-primary">Back to home</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- ══════════════════════════════════════════════════════════
        LOGIN / REGISTER OVERLAY  — controlled by login.js
   ══════════════════════════════════════════════════════════ -->
-  <div id="login-overlay" class="login-overlay" aria-modal="true" role="dialog" aria-labelledby="login-heading">
-    <div class="login-card">
+    <p id="session-check-error" class="status is-error" role="alert" hidden>
+      Could not check your session. Refresh the page to try again.
+    </p>
+    <!-- Sign-in and registration overlay handled by login.js. -->
+    <div
+      id="login-overlay"
+      class="login-overlay"
+      hidden
+      aria-modal="true"
+      role="dialog"
+      aria-labelledby="login-heading"
+    >
+      <div class="login-card">
+        <!-- Logo -->
+        <div class="login-logo">
+          <svg viewBox="0 0 60 56" width="38" height="36" aria-hidden="true">
+            <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
+            <circle cx="20" cy="30" r="10" fill="#f6ece0" />
+            <circle cx="40" cy="30" r="10" fill="#f6ece0" />
+            <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
+            <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
+            <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
+          </svg>
+          <span class="login-logo-name">owl pai lei</span>
+        </div>
 
-      <!-- Logo -->
-      <div class="login-logo">
-        <svg viewBox="0 0 60 56" width="38" height="36" aria-hidden="true">
-          <path d="M6 4 L20 12 H40 L54 4 V34 Q54 52 30 52 Q6 52 6 34 Z" fill="#8a5a3c" />
-          <circle cx="20" cy="30" r="10" fill="#f6ece0" />
-          <circle cx="40" cy="30" r="10" fill="#f6ece0" />
-          <circle cx="20" cy="30" r="5" fill="#8a5a3c" />
-          <circle cx="40" cy="30" r="5" fill="#8a5a3c" />
-          <path d="M26 38 H34 L30 45 Z" fill="#e9c9a0" />
-        </svg>
-        <span class="login-logo-name">owl pai lei</span>
-      </div>
+        <!-- Tab switcher -->
+        <div class="login-tabs" role="tablist">
+          <button
+            id="tab-login"
+            class="login-tab login-tab-active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-login"
+            >Sign in</button
+          >
+          <button
+            id="tab-register"
+            class="login-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-register"
+            >Register</button
+          >
+        </div>
 
-      <!-- Tab switcher -->
-      <div class="login-tabs" role="tablist">
-        <button id="tab-login" class="login-tab login-tab-active" role="tab" aria-selected="true"
-          aria-controls="panel-login">Sign in</button>
-        <button id="tab-register" class="login-tab" role="tab" aria-selected="false"
-          aria-controls="panel-register">Register</button>
-      </div>
+        <!-- ── Sign-in panel ── -->
+        <div id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+          <h1 id="login-heading" class="login-heading">Sign in</h1>
+          <p class="login-sub">Welcome back — sign in to your account.</p>
 
-      <!-- ── Sign-in panel ── -->
-      <div id="panel-login" role="tabpanel" aria-labelledby="tab-login">
-        <h1 id="login-heading" class="login-heading">Sign in</h1>
-        <p class="login-sub">Welcome back — sign in to your account.</p>
-
-        <form id="login-form" class="login-form" novalidate>
-          <div class="login-field">
-            <label class="login-label" for="login-email">Email</label>
-            <input id="login-email" class="login-input" type="email" autocomplete="email" required
-              placeholder="you@example.com">
-          </div>
-
-          <div class="login-field">
-            <label class="login-label" for="login-password">Password</label>
-            <input id="login-password" class="login-input" type="password" autocomplete="current-password" required
-              placeholder="••••••••">
-          </div>
-
-          <p id="login-error" class="login-error" role="alert" hidden></p>
-          <button id="login-submit" class="login-btn" type="submit">Sign in</button>
-        </form>
-      </div>
-
-      <!-- ── Register panel ── -->
-      <div id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
-        <h1 class="login-heading">Create account</h1>
-        <p class="login-sub">Fill in your details to get started.</p>
-
-        <form id="register-form" class="login-form" novalidate>
-          <div class="login-field">
-            <label class="login-label" for="reg-name">Full name</label>
-            <input id="reg-name" class="login-input" type="text" autocomplete="name" required placeholder="Jane Doe">
-          </div>
-
-          <div class="login-field">
-            <label class="login-label" for="reg-email">Email</label>
-            <input id="reg-email" class="login-input" type="email" autocomplete="email" required
-              placeholder="you@example.com">
-          </div>
-
-          <div class="login-field">
-            <label class="login-label" for="reg-password">Password</label>
-            <input id="reg-password" class="login-input" type="password" autocomplete="new-password" required
-              placeholder="At least 8 characters">
-          </div>
-
-          <div class="login-field">
-            <label class="login-label" for="reg-confirm">Confirm password</label>
-            <input id="reg-confirm" class="login-input" type="password" autocomplete="new-password" required
-              placeholder="••••••••">
-          </div>
-
-          <div class="login-field">
-            <label class="login-label" for="reg-phone">Phone number</label>
-            <input id="reg-phone" class="login-input" type="tel" autocomplete="tel" required
-              placeholder="0812345678">
-          </div>
-
-          <div class="login-field">
-            <label class="login-label" for="reg-address-line">Home address</label>
-            <input id="reg-address-line" class="login-input" type="text" autocomplete="street-address" required
-              placeholder="House/Room No., Street, Soi">
-          </div>
-
-          <div class="login-field-row" style="display:flex;gap:10px;text-align:left;">
-            <div class="login-field" style="flex:1;">
-              <label class="login-label" for="reg-district">District</label>
-              <input id="reg-district" class="login-input" type="text" required placeholder="Bang Rak">
+          <form id="login-form" class="login-form" novalidate>
+            <div class="login-field">
+              <label class="login-label" for="login-email">Email</label>
+              <input
+                id="login-email"
+                class="login-input"
+                type="email"
+                autocomplete="email"
+                required
+                placeholder="you@example.com"
+              />
             </div>
-            <div class="login-field" style="flex:1;">
-              <label class="login-label" for="reg-province">Province</label>
-              <input id="reg-province" class="login-input" type="text" required placeholder="Bangkok">
+
+            <div class="login-field">
+              <label class="login-label" for="login-password">Password</label>
+              <input
+                id="login-password"
+                class="login-input"
+                type="password"
+                autocomplete="current-password"
+                required
+                placeholder="••••••••"
+              />
             </div>
-          </div>
 
-          <div class="login-field">
-            <label class="login-label" for="reg-postal-code">Postal code</label>
-            <input id="reg-postal-code" class="login-input" type="text" autocomplete="postal-code" required
-              placeholder="10500">
-          </div>
+            <p id="login-error" class="login-error" role="alert" hidden></p>
+            <button id="login-submit" class="login-btn" type="submit">Sign in</button>
+          </form>
+        </div>
 
-          <p id="register-error" class="login-error" role="alert" hidden></p>
-          <p id="register-success" class="login-success" role="status" aria-live="polite" hidden></p>
-          <button id="register-submit" class="login-btn" type="submit">Create account</button>
-        </form>
+        <!-- ── Register panel ── -->
+        <div id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+          <h1 class="login-heading">Create account</h1>
+          <p class="login-sub">Fill in your details to get started.</p>
+
+          <form id="register-form" class="login-form" novalidate>
+            <div class="login-field">
+              <label class="login-label" for="reg-name">Full name</label>
+              <input
+                id="reg-name"
+                class="login-input"
+                type="text"
+                autocomplete="name"
+                required
+                placeholder="Jane Doe"
+              />
+            </div>
+
+            <div class="login-field">
+              <label class="login-label" for="reg-email">Email</label>
+              <input
+                id="reg-email"
+                class="login-input"
+                type="email"
+                autocomplete="email"
+                required
+                placeholder="you@example.com"
+              />
+            </div>
+
+            <div class="login-field">
+              <label class="login-label" for="reg-password">Password</label>
+              <input
+                id="reg-password"
+                class="login-input"
+                type="password"
+                autocomplete="new-password"
+                required
+                placeholder="At least 8 characters"
+              />
+            </div>
+
+            <div class="login-field">
+              <label class="login-label" for="reg-confirm">Confirm password</label>
+              <input
+                id="reg-confirm"
+                class="login-input"
+                type="password"
+                autocomplete="new-password"
+                required
+                placeholder="••••••••"
+              />
+            </div>
+
+            <div class="login-field">
+              <label class="login-label" for="reg-phone">Phone number</label>
+              <input
+                id="reg-phone"
+                class="login-input"
+                type="tel"
+                autocomplete="tel"
+                required
+                placeholder="0812345678"
+              />
+            </div>
+
+            <div class="login-field">
+              <label class="login-label" for="reg-address-line">Home address</label>
+              <input
+                id="reg-address-line"
+                class="login-input"
+                type="text"
+                autocomplete="street-address"
+                required
+                placeholder="House/Room No., Street, Soi"
+              />
+            </div>
+
+            <div class="login-field-row" style="display:flex;gap:10px;text-align:left;">
+              <div class="login-field" style="flex:1;">
+                <label class="login-label" for="reg-district">District</label>
+                <input
+                  id="reg-district"
+                  class="login-input"
+                  type="text"
+                  required
+                  placeholder="Bang Rak"
+                />
+              </div>
+              <div class="login-field" style="flex:1;">
+                <label class="login-label" for="reg-province">Province</label>
+                <input
+                  id="reg-province"
+                  class="login-input"
+                  type="text"
+                  required
+                  placeholder="Bangkok"
+                />
+              </div>
+            </div>
+
+            <div class="login-field">
+              <label class="login-label" for="reg-postal-code">Postal code</label>
+              <input
+                id="reg-postal-code"
+                class="login-input"
+                type="text"
+                autocomplete="postal-code"
+                required
+                placeholder="10500"
+              />
+            </div>
+
+            <p id="register-error" class="login-error" role="alert" hidden></p>
+            <p
+              id="register-success"
+              class="login-success"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
+            <button id="register-submit" class="login-btn" type="submit">Create account</button>
+          </form>
+        </div>
       </div>
-
     </div>
-  </div>
 
-  <script src="wishlist.js?v=wishlist-1"></script>
-  <script src="login.js?v=atomic-registration-1"></script>
-  <script src="approve.js?v=cleanup-1"></script>
-  <script src="catalog.js?v=catalog-1"></script>
-  <script src="manage.js?v=cleanup-1"></script>
-  <script src="buy.js?v=buy-grid-list-1"></script>
-  <script src="identity.js?v=cleanup-1"></script>
-</body>
-
+    <script src="wishlist.js?v=wishlist-1"></script>
+    <script src="login.js?v=atomic-registration-1"></script>
+    <script src="approve.js?v=cleanup-1"></script>
+    <script src="catalog.js?v=catalog-1"></script>
+    <script src="manage.js?v=cleanup-1"></script>
+    <script src="order-status.js"></script>
+    <script src="buy.js?v=buy-grid-list-1"></script>
+    <script src="identity.js?v=cleanup-1"></script>
+  </body>
 </html>

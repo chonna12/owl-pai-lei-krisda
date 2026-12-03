@@ -1,3 +1,4 @@
+// Unit tests for input limits, photos, passwords, and session tokens; not browser end-to-end tests.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -6,29 +7,26 @@ import {
   verifyPassword,
   tokenHash,
   newToken,
-  readToken
+  readToken,
 } from '../backend/src/security.js';
 
-import {
-  validatePhotos
-} from '../backend/src/photos.js';
+import { validatePhotos } from '../backend/src/photos.js';
 
 import {
   validateRegistrationInput,
   validateOfferLimits,
   validateAddressLimits,
-  LIMITS
+  LIMITS,
 } from '../backend/src/validation.js';
 
 describe('Owl Pai Lei Test Suite — CBE205 Week 13', () => {
-
   // ── REQ1: Password Boundaries & Length Constraints ────────────────────────
   describe('REQ1 — Registration Password Boundaries', () => {
     test('TC1 (Negative Boundary): Rejects password shorter than 8 characters', () => {
       const result = validateRegistrationInput({
         full_name: 'Somchai Jaidee',
         email: 'somchai@example.com',
-        password: 'a'.repeat(7) // 7 chars -> Boundary negative
+        password: 'a'.repeat(7), // 7 chars -> Boundary negative
       });
       assert.equal(result.valid, false);
       assert.match(result.error, /at least 8 characters/i);
@@ -38,7 +36,7 @@ describe('Owl Pai Lei Test Suite — CBE205 Week 13', () => {
       const result = validateRegistrationInput({
         full_name: 'Somchai Jaidee',
         email: 'somchai@example.com',
-        password: 'a'.repeat(8) // 8 chars -> Boundary positive
+        password: 'a'.repeat(8), // 8 chars -> Boundary positive
       });
       assert.equal(result.valid, true);
     });
@@ -47,7 +45,7 @@ describe('Owl Pai Lei Test Suite — CBE205 Week 13', () => {
       const result = validateRegistrationInput({
         full_name: 'Somchai Jaidee',
         email: 'somchai@example.com',
-        password: 'a'.repeat(200) // 200 chars -> Boundary positive
+        password: 'a'.repeat(200), // 200 chars -> Boundary positive
       });
       assert.equal(result.valid, true);
     });
@@ -56,7 +54,7 @@ describe('Owl Pai Lei Test Suite — CBE205 Week 13', () => {
       const result = validateRegistrationInput({
         full_name: 'Somchai Jaidee',
         email: 'somchai@example.com',
-        password: 'a'.repeat(201) // 201 chars -> Boundary negative
+        password: 'a'.repeat(201), // 201 chars -> Boundary negative
       });
       assert.equal(result.valid, false);
       assert.match(result.error, /200 characters or fewer/i);
@@ -96,16 +94,45 @@ describe('Owl Pai Lei Test Suite — CBE205 Week 13', () => {
   // ── REQ3: Email Format and Boundary Constraints ───────────────────────────
   describe('REQ3 — Email Validation Boundaries', () => {
     test('TC8 (Negative): Rejects email lacking @ or domain', () => {
-      assert.equal(validateRegistrationInput({ full_name: 'User', email: 'invalid-email', password: 'password123' }).valid, false);
-      assert.equal(validateRegistrationInput({ full_name: 'User', email: 'user@', password: 'password123' }).valid, false);
-      assert.equal(validateRegistrationInput({ full_name: 'User', email: '@domain.com', password: 'password123' }).valid, false);
+      assert.equal(
+        validateRegistrationInput({
+          full_name: 'User',
+          email: 'invalid-email',
+          password: 'password123',
+        }).valid,
+        false,
+      );
+      assert.equal(
+        validateRegistrationInput({ full_name: 'User', email: 'user@', password: 'password123' })
+          .valid,
+        false,
+      );
+      assert.equal(
+        validateRegistrationInput({
+          full_name: 'User',
+          email: '@domain.com',
+          password: 'password123',
+        }).valid,
+        false,
+      );
     });
 
     test('TC9 (Boundary Negative): Rejects email exceeding 254 characters', () => {
       const longEmail = 'a'.repeat(245) + '@test.com'; // 254 characters
       const overLongEmail = 'a'.repeat(246) + '@test.com'; // 255 characters
-      assert.equal(validateRegistrationInput({ full_name: 'User', email: longEmail, password: 'password123' }).valid, true);
-      assert.equal(validateRegistrationInput({ full_name: 'User', email: overLongEmail, password: 'password123' }).valid, false);
+      assert.equal(
+        validateRegistrationInput({ full_name: 'User', email: longEmail, password: 'password123' })
+          .valid,
+        true,
+      );
+      assert.equal(
+        validateRegistrationInput({
+          full_name: 'User',
+          email: overLongEmail,
+          password: 'password123',
+        }).valid,
+        false,
+      );
     });
   });
 
@@ -117,9 +144,9 @@ describe('Owl Pai Lei Test Suite — CBE205 Week 13', () => {
     });
 
     test('TC11 (Boundary Positive): Accepts valid positive price and quantity', () => {
-      assert.equal(validateOfferLimits({ price: 3499.00, quantity: 1 }).valid, true);
+      assert.equal(validateOfferLimits({ price: 3499.0, quantity: 1 }).valid, true);
       assert.equal(validateOfferLimits({ price: 0.01, quantity: 1 }).valid, true);
-      assert.equal(validateOfferLimits({ price: 9999999999.00, quantity: 100000 }).valid, true);
+      assert.equal(validateOfferLimits({ price: 9999999999.0, quantity: 100000 }).valid, true);
     });
 
     test('TC12 (Boundary Negative): Rejects fractional quantity or quantity exceeding 100,000', () => {
@@ -136,7 +163,9 @@ describe('Owl Pai Lei Test Suite — CBE205 Week 13', () => {
 
   // ── REQ5: Photo Upload Security & Boundaries ──────────────────────────────
   describe('REQ5 — Photo Upload Boundaries & MIME Validation', () => {
-    const validPngHeader = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 0]).toString('base64');
+    const validPngHeader = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 0]).toString(
+      'base64',
+    );
     const validPngPhoto = `data:image/png;base64,${validPngHeader}`;
 
     test('TC14 (Boundary Negative): Rejects attaching more than 3 photos', () => {
@@ -144,7 +173,7 @@ describe('Owl Pai Lei Test Suite — CBE205 Week 13', () => {
         validPngPhoto,
         `data:image/png;base64,${Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 1]).toString('base64')}`,
         `data:image/png;base64,${Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 2]).toString('base64')}`,
-        `data:image/png;base64,${Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 3]).toString('base64')}`
+        `data:image/png;base64,${Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 3]).toString('base64')}`,
       ];
       assert.throws(() => validatePhotos(fourPhotos), /Attach up to 3 photos/);
     });
@@ -154,7 +183,8 @@ describe('Owl Pai Lei Test Suite — CBE205 Week 13', () => {
     });
 
     test('TC16 (Negative Security): Rejects file where content does not match MIME magic bytes', () => {
-      const spoofedPhoto = 'data:image/png;base64,' + Buffer.from('NOT_A_REAL_PNG').toString('base64');
+      const spoofedPhoto =
+        'data:image/png;base64,' + Buffer.from('NOT_A_REAL_PNG').toString('base64');
       assert.throws(() => validatePhotos([spoofedPhoto]), /does not match its file type/);
     });
   });
@@ -193,7 +223,7 @@ describe('Owl Pai Lei Test Suite — CBE205 Week 13', () => {
         addressLine: '123/4 Rama IV Road',
         district: 'Bang Rak',
         province: 'Bangkok',
-        postalCode: '10500'
+        postalCode: '10500',
       };
       assert.equal(validateAddressLimits(addr).valid, true);
     });

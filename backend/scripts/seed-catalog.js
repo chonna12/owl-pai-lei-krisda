@@ -1,3 +1,4 @@
+// Add sample products and stock to an existing database.
 import pg from 'pg';
 import { readFile } from 'node:fs/promises';
 

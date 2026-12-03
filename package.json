@@ -10,6 +10,8 @@
     "node": ">=22"
   },
   "scripts": {
+    "format": "prettier --write \"{backend,frontend,scripts,test}/**/*.{js,html,css,json}\" \".github/**/*.yml\" package.json .prettierrc.json && node scripts/format-sql.js",
+    "format:check": "prettier --check \"{backend,frontend,scripts,test}/**/*.{js,html,css,json}\" \".github/**/*.yml\" package.json .prettierrc.json && node scripts/format-sql.js --check",
     "build": "node scripts/build.js",
     "test": "node --test test/**/*.test.js",
     "lint": "node scripts/lint.js",
@@ -17,5 +19,10 @@
     "dev": "npm --workspace backend run dev",
     "db:setup": "npm --workspace backend run db:setup",
     "db:catalog": "npm --workspace backend run db:catalog"
-  }
+  },
+  "devDependencies": {
+    "prettier": "3.10.1",
+    "sql-formatter": "15.9.0"
+  },
+  "license": "MIT"
 }

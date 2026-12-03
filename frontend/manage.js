@@ -1,12 +1,15 @@
+// Profile dropdown and wishlist page; combine API data with browser storage.
 // manage.js — Profile menu dropdown ("Your product", "Your wishlist", "My order") and Wishlist page.
 // All HTML markup lives in index.html, all styles live in styles.css.
 
 (function () {
   'use strict';
 
-  const $ = id => document.getElementById(id);
+  const $ = (id) => document.getElementById(id);
 
   // ── Template Renderer ────────────────────────────────────────────────────────
+  // Display an HTML template from index.html in the main page container.
+
   function renderTemplate(templateId) {
     const page = document.querySelector('.page') || document.body;
     const tpl = document.getElementById(templateId);
@@ -17,6 +20,8 @@
   }
 
   // ── Helpers ──────────────────────────────────────────────────────────────────
+  // Read the cached user or load the current account from /api/me.
+
   async function getCurrentUser() {
     if (window.currentUser && window.currentUser.name) return window.currentUser;
     try {
@@ -34,11 +39,11 @@
   function getWishlistedIds() {
     const ids = new Set();
     if (window.Wishlist && typeof window.Wishlist.getAll === 'function') {
-      window.Wishlist.getAll().forEach(id => ids.add(Number(id)));
+      window.Wishlist.getAll().forEach((id) => ids.add(Number(id)));
     } else {
       try {
         const stored = JSON.parse(localStorage.getItem('owl_wishlist') || '[]');
-        stored.forEach(id => ids.add(Number(id)));
+        stored.forEach((id) => ids.add(Number(id)));
       } catch (_) {}
     }
     return ids;
@@ -46,6 +51,8 @@
 
   // ── Profile Dropdown Menu Setup ──────────────────────────────────────────────
   let menuHideTimer = null;
+
+  // Open and close the profile dropdown using pointer and keyboard controls.
 
   function setupProfileMenu() {
     const wrapper = $('profile-dropdown-wrapper');
@@ -118,7 +125,12 @@
     // ── Menu Action Listeners ──────────────────────────────────────────────────
     const productBtn = menu.querySelector('#menu-your-product');
     const wishlistBtn = menu.querySelector('#menu-your-wishlist');
+
     const myOrderBtn = menu.querySelector('#menu-my-order');
+    menu.querySelector('#menu-shipping-orders')?.addEventListener('click', () => {
+      closeMenuImmediately();
+      window.showShippingOrders();
+    });
 
     productBtn?.addEventListener('click', async (e) => {
       e.preventDefault();
@@ -142,6 +154,8 @@
   }
 
   // ── Navigation 1: "Your product" (My Sell Orders) ───────────────────────────
+  // Open the signed-in seller's listings.
+
   async function navigateToYourProduct() {
     const user = await getCurrentUser();
     if (!user || !user.canSell) {
@@ -158,14 +172,20 @@
   }
 
   // ── Navigation 2: "Your wishlist" ───────────────────────────────────────────
+  // Open the saved-products page.
+
   async function showWishlistPage() {
     const page = renderTemplate('tpl-wishlist');
     page.querySelector('#wl-back')?.addEventListener('click', () => window.location.reload());
-    page.querySelector('#wl-empty-explore')?.addEventListener('click', () => window.location.reload());
+    page
+      .querySelector('#wl-empty-explore')
+      ?.addEventListener('click', () => window.location.reload());
     await loadWishlistItems();
   }
 
   // ── Load & Render Wishlisted Products ───────────────────────────────────────
+  // Combine API and browser wishlist IDs, then display matching catalog products.
+
   async function loadWishlistItems() {
     const loadingEl = $('wl-loading');
     const gridEl = $('wl-grid');
@@ -182,7 +202,7 @@
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.items)) {
-          data.items.forEach(it => wishlistedIds.add(Number(it.product_id)));
+          data.items.forEach((it) => wishlistedIds.add(Number(it.product_id)));
         }
       }
     } catch (_) {}
@@ -199,7 +219,7 @@
     if (loadingEl) loadingEl.remove();
 
     function getFilteredProducts() {
-      return allProducts.filter(p => wishlistedIds.has(Number(p.product_id)));
+      return allProducts.filter((p) => wishlistedIds.has(Number(p.product_id)));
     }
 
     function renderView() {
@@ -217,9 +237,10 @@
       if (emptyEl) emptyEl.hidden = true;
       gridEl.hidden = false;
       if (countBadge) countBadge.textContent = `${items.length} item${items.length > 1 ? 's' : ''}`;
-      if (subEl) subEl.textContent = `You have ${items.length} saved piece${items.length > 1 ? 's' : ''} in your wishlist.`;
+      if (subEl)
+        subEl.textContent = `You have ${items.length} saved piece${items.length > 1 ? 's' : ''} in your wishlist.`;
 
-      items.forEach(product => {
+      items.forEach((product) => {
         let cardLi;
         if (typeof window.makeCard === 'function') {
           cardLi = window.makeCard(product);
@@ -280,7 +301,12 @@
     } else {
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('class', 'card-icon');
-      const iconId = product.category === 'Shoes' ? 'icon-shoe' : (product.category === 'Clothing' ? 'icon-tee' : 'icon-bag');
+      const iconId =
+        product.category === 'Shoes'
+          ? 'icon-shoe'
+          : product.category === 'Clothing'
+            ? 'icon-tee'
+            : 'icon-bag';
       svg.setAttribute('viewBox', iconId === 'icon-shoe' ? '0 0 120 70' : '0 0 100 90');
       svg.setAttribute('aria-hidden', 'true');
       const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
@@ -309,6 +335,8 @@
   }
 
   // ── Initialization ───────────────────────────────────────────────────────────
+  // Bind controls and prepare data when the page is ready.
+
   function init() {
     setupProfileMenu();
 

@@ -1,16 +1,23 @@
+// Buyer pages: select a size or offer, create an order, and simulate payment through the API.
 // buy.js — Buy workflow, queue-based listing selection, order placement (Pay or Cancel), and "My order" page.
 // All HTML templates live in index.html, all styles live in styles.css.
 
 (function () {
   'use strict';
 
-  const $ = id => document.getElementById(id);
+  const $ = (id) => document.getElementById(id);
   const ICONS = { Shoes: 'icon-shoe', Clothing: 'icon-tee', Accessories: 'icon-bag' };
   const ORDERS_STORAGE_KEY = 'owl_buyer_orders';
   // Clean old seed labels for display without rewriting historical order snapshots.
-  const displayText = value => String(value ?? '').replace(/\bdemo\b/gi, '').replace(/\s{2,}/g, ' ').trim();
+  const displayText = (value) =>
+    String(value ?? '')
+      .replace(/\bdemo\b/gi, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
 
   // ── Template Renderer ────────────────────────────────────────────────────────
+  // Display an HTML template from index.html in the main page container.
+
   function renderTemplate(templateId) {
     const page = document.querySelector('.page') || document.body;
     const tpl = document.getElementById(templateId);
@@ -21,10 +28,14 @@
   }
 
   // ── Storage Helpers for Buyer Orders (Scoped per user) ───────────────────────
+  // Use an account-specific key for the browser order cache.
+
   function getOrdersStorageKey() {
     const email = window.currentUser?.email;
     return email ? `${ORDERS_STORAGE_KEY}_${email.trim().toLowerCase()}` : ORDERS_STORAGE_KEY;
   }
+
+  // Read the browser cache of orders.
 
   function getLocalOrders() {
     try {
@@ -36,6 +47,8 @@
     }
   }
 
+  // Save the browser cache of orders.
+
   function saveLocalOrders(orders) {
     try {
       const key = getOrdersStorageKey();
@@ -43,10 +56,12 @@
     } catch (_) {}
   }
 
+  // Add an order to the cache without creating a duplicate.
+
   function addLocalOrder(order) {
     const orders = getLocalOrders();
     // Prevent duplicate entries
-    const existingIndex = orders.findIndex(o => String(o.order_id) === String(order.order_id));
+    const existingIndex = orders.findIndex((o) => String(o.order_id) === String(order.order_id));
     if (existingIndex >= 0) {
       orders[existingIndex] = { ...orders[existingIndex], ...order };
     } else {
@@ -56,9 +71,11 @@
     return order;
   }
 
+  // Refresh an order status in the browser cache.
+
   function updateLocalOrderStatus(orderId, newStatus, extra = {}) {
     const orders = getLocalOrders();
-    const target = orders.find(o => String(o.order_id) === String(orderId));
+    const target = orders.find((o) => String(o.order_id) === String(orderId));
     if (target) {
       target.status = newStatus;
       if (newStatus === 'paid') target.paid_at = new Date().toISOString();
@@ -94,48 +111,58 @@
   }
 
   // ── Intercept Modal "Buy" Button ─────────────────────────────────────────────
+  // Connect the product modal Buy button to the purchase page.
+
   function setupModalBuyInterception() {
-    document.addEventListener('click', (e) => {
-      const buyBtn = e.target.closest('#modal-btn-buy');
-      if (buyBtn) {
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
+    document.addEventListener(
+      'click',
+      (e) => {
+        const buyBtn = e.target.closest('#modal-btn-buy');
+        if (buyBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
 
-        const overlay = $('action-modal-overlay');
-        if (overlay) overlay.classList.remove('is-open');
+          const overlay = $('action-modal-overlay');
+          if (overlay) overlay.classList.remove('is-open');
 
-        const product = window.currentModalProduct;
-        if (product) {
-          showBuyPage(product);
-        } else {
-          const title = $('modal-product-title')?.textContent;
-          const brand = $('modal-product-brand')?.textContent;
-          showBuyPage({
-            product_id: 1,
-            name: title || 'Product',
-            brand_name: brand || 'Brand',
-            category: 'Shoes',
-          });
+          const product = window.currentModalProduct;
+          if (product) {
+            showBuyPage(product);
+          } else {
+            const title = $('modal-product-title')?.textContent;
+            const brand = $('modal-product-brand')?.textContent;
+            showBuyPage({
+              product_id: 1,
+              name: title || 'Product',
+              brand_name: brand || 'Brand',
+              category: 'Shoes',
+            });
+          }
         }
-      }
-    }, true);
+      },
+      true,
+    );
 
-    document.addEventListener('click', (e) => {
-      const card = e.target.closest('.card');
-      if (card && card.dataset.productId) {
-        const id = Number(card.dataset.productId);
-        const name = card.querySelector('.card-name')?.textContent;
-        const brand = card.querySelector('.card-brand')?.textContent;
-        const img = card.querySelector('.card-photo')?.src;
-        window.currentModalProduct = {
-          product_id: id,
-          name: name || '',
-          brand_name: brand || '',
-          image: img || null,
-        };
-      }
-    }, true);
+    document.addEventListener(
+      'click',
+      (e) => {
+        const card = e.target.closest('.card');
+        if (card && card.dataset.productId) {
+          const id = Number(card.dataset.productId);
+          const name = card.querySelector('.card-name')?.textContent;
+          const brand = card.querySelector('.card-brand')?.textContent;
+          const img = card.querySelector('.card-photo')?.src;
+          window.currentModalProduct = {
+            product_id: id,
+            name: name || '',
+            brand_name: brand || '',
+            image: img || null,
+          };
+        }
+      },
+      true,
+    );
 
     const origModal = window.showActionModal;
     if (typeof origModal === 'function') {
@@ -156,6 +183,8 @@
   }
 
   // ── 1. Buy Page (Size Grid with First Seller Cost per Size) ─────────
+  // Purchase page: group first-hand offers by size and list used items separately.
+
   async function showBuyPage(product) {
     const page = renderTemplate('tpl-buy');
     page.querySelector('#bp-product-name').textContent = product.name;
@@ -173,67 +202,114 @@
     let condition = 'new';
     let variants = [];
     let listings = [];
-    const money = value => Number(value).toLocaleString('en-US', {
-      minimumFractionDigits: Number.isInteger(Number(value)) ? 0 : 2,
-      maximumFractionDigits: 2
-    });
-    const cleanSize = size => String(size).replace(/^US\s*/i, '').trim();
+    const money = (value) =>
+      Number(value).toLocaleString('en-US', {
+        minimumFractionDigits: Number.isInteger(Number(value)) ? 0 : 2,
+        maximumFractionDigits: 2,
+      });
+    const cleanSize = (size) =>
+      String(size)
+        .replace(/^US\s*/i, '')
+        .trim();
     grid.textContent = 'Loading sizes and prices…';
     tabNew.disabled = tabUsed.disabled = true;
     try {
       const [marketResponse, variantResponse] = await Promise.all([
         fetch(`/api/products/${product.product_id}/market`, { credentials: 'same-origin' }),
-        fetch(`/api/products/${product.product_id}/variants`, { credentials: 'same-origin' })
+        fetch(`/api/products/${product.product_id}/variants`, { credentials: 'same-origin' }),
       ]);
-      if (!marketResponse.ok || !variantResponse.ok) throw new Error('Could not load available items. Please go back and try again.');
+      if (!marketResponse.ok || !variantResponse.ok)
+        throw new Error('Could not load available items. Please go back and try again.');
       const market = await marketResponse.json();
       const catalog = await variantResponse.json();
       variants = Array.isArray(catalog.variants) ? catalog.variants : [];
-      const validIds = new Set(variants.map(v => String(v.variant_id)));
+      const validIds = new Set(variants.map((v) => String(v.variant_id)));
       // Only actual, active catalog variants and approved market offers are buyable.
-      listings = (Array.isArray(market.listings) ? market.listings : []).filter(item =>
-        validIds.has(String(item.variant_id)) && Number(item.display_price) > 0);
+      listings = (Array.isArray(market.listings) ? market.listings : []).filter(
+        (item) => validIds.has(String(item.variant_id)) && Number(item.display_price) > 0,
+      );
     } catch (error) {
       grid.replaceChildren();
       empty.hidden = false;
       emptyTitle.textContent = error.message;
-      empty.querySelector('.bp-empty-sub').textContent = 'No sample listings are shown when the database cannot be loaded.';
+      empty.querySelector('.bp-empty-sub').textContent =
+        'No sample listings are shown when the database cannot be loaded.';
       return;
     }
-    page.querySelector('#bp-product-brand').textContent = [product.brand_name, variants[0]?.sku].filter(Boolean).join(' • ');
+    page.querySelector('#bp-product-brand').textContent = [product.brand_name, variants[0]?.sku]
+      .filter(Boolean)
+      .join(' • ');
     const isShoe = String(product.category).toLowerCase() === 'shoes';
     const isClothing = String(product.category).toLowerCase() === 'clothing';
     const standardSizes = isShoe
-      ? ['3', '3.5', '4', '4.5', '5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '11.5']
-      : isClothing ? ['S', 'M', 'L', 'XL'] : [];
+      ? [
+          '3',
+          '3.5',
+          '4',
+          '4.5',
+          '5',
+          '5.5',
+          '6',
+          '6.5',
+          '7',
+          '7.5',
+          '8',
+          '8.5',
+          '9',
+          '9.5',
+          '10',
+          '10.5',
+          '11',
+          '11.5',
+        ]
+      : isClothing
+        ? ['S', 'M', 'L', 'XL']
+        : [];
     const sizeOrder = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
-    const sizes = [...new Set([...standardSizes, ...variants.map(v => cleanSize(v.size))])].sort((a, b) => {
-      const ai = sizeOrder.indexOf(a.toUpperCase()), bi = sizeOrder.indexOf(b.toUpperCase());
-      if (ai >= 0 && bi >= 0) return ai - bi;
-      return a.localeCompare(b, undefined, { numeric: true });
-    });
+    const sizes = [...new Set([...standardSizes, ...variants.map((v) => cleanSize(v.size))])].sort(
+      (a, b) => {
+        const ai = sizeOrder.indexOf(a.toUpperCase()),
+          bi = sizeOrder.indexOf(b.toUpperCase());
+        if (ai >= 0 && bi >= 0) return ai - bi;
+        return a.localeCompare(b, undefined, { numeric: true });
+      },
+    );
+    // Keep the selected offer and show its price.
+
     function selectOffer(offer, button) {
-      grid.querySelectorAll('.bp-size-card').forEach(card => {
+      grid.querySelectorAll('.bp-size-card').forEach((card) => {
         card.classList.toggle('is-selected', card === button);
         card.setAttribute('aria-pressed', String(card === button));
       });
-      const variant = variants.find(v => String(v.variant_id) === String(offer.variant_id));
+      const variant = variants.find((v) => String(v.variant_id) === String(offer.variant_id));
       const label = `Size ${cleanSize(variant.size)}${variant.color && variant.color !== 'Standard' ? ' · ' + variant.color : ''}`;
       page.querySelector('#bp-sel-size').textContent = label;
       page.querySelector('#bp-sel-price').textContent = `฿${money(offer.display_price)}`;
-      page.querySelector('#bp-sel-badge').textContent = 'Current offer in queue';
-      page.querySelector('#bp-sel-notes').textContent = displayText(offer.condition_notes) || 'Price includes the platform fee. Shipping is shown at checkout.';
+      page.querySelector('#bp-sel-badge').textContent = offer.is_own_queue
+        ? 'Your offer is first in queue'
+        : 'Current offer in queue';
+      page.querySelector('#bp-sel-notes').textContent =
+        displayText(offer.condition_notes) ||
+        'Price includes the platform fee. Shipping is shown at checkout.';
       const buy = page.querySelector('#bp-btn-confirm-buy');
-      buy.textContent = `Buy ${label} · ฿${money(offer.display_price)} →`;
+      buy.disabled = offer.is_own_queue === true;
+      buy.textContent = buy.disabled
+        ? 'You cannot buy your own item'
+        : `Buy ${label} · ฿${money(offer.display_price)} →`;
       buy.onclick = () => handlePlaceOrder(product, offer);
       panel.hidden = false;
     }
+    // Show current queue prices by size and disable unavailable sizes.
+
     function renderFirstHand() {
       // The API already selects the current queue head per variant. Never sort by offer_id.
       for (const size of sizes) {
-        const matches = variants.filter(v => cleanSize(v.size) === size);
-        const offers = listings.filter(item => item.condition === 'new' &&
-          matches.some(v => String(v.variant_id) === String(item.variant_id)));
+        const matches = variants.filter((v) => cleanSize(v.size) === size);
+        const offers = listings.filter(
+          (item) =>
+            item.condition === 'new' &&
+            matches.some((v) => String(v.variant_id) === String(item.variant_id)),
+        );
         const choices = offers.length ? offers : [null];
         for (const offer of choices) {
           const card = document.createElement('button');
@@ -256,6 +332,13 @@
             price.className = 'bp-size-card-price';
             price.textContent = `฿${money(offer.display_price)}`;
             card.appendChild(price);
+            if (offer.is_own_queue) {
+              card.classList.add('is-own-queue');
+              const ownerLabel = document.createElement('span');
+              ownerLabel.className = 'bp-size-card-color';
+              ownerLabel.textContent = 'Your listing';
+              card.appendChild(ownerLabel);
+            }
             card.addEventListener('click', () => selectOffer(offer, card));
           } else {
             card.classList.add('is-disabled');
@@ -269,9 +352,11 @@
         }
       }
     }
+    // List each used item separately because defects and prices can differ.
+
     function renderUsed() {
       // Keep every used offer, including several pieces of the same size.
-      const used = listings.filter(item => item.condition === 'used');
+      const used = listings.filter((item) => item.condition === 'used');
       for (const offer of used) {
         const card = document.createElement('article');
         card.className = 'bp-used-item';
@@ -288,6 +373,17 @@
         defects.className = 'bp-used-defects';
         defects.textContent = `Defects: ${offer.defects || 'Not provided'}`;
         card.append(heading, id, price, defects);
+        const gallery = document.createElement('div');
+        gallery.className = 'owl-photo-gallery';
+        for (const [index, photo] of (offer.photos || []).entries()) {
+          if (!/^data:image\/(png|jpeg|webp);base64,/.test(photo)) continue;
+          const image = document.createElement('img');
+          image.src = photo;
+          image.alt = 'Seller photo ' + (index + 1) + ' showing the condition of this item';
+          image.loading = 'lazy';
+          gallery.append(image);
+        }
+        if (gallery.childElementCount) card.append(gallery);
         if (offer.condition_notes) {
           const notes = document.createElement('p');
           notes.textContent = displayText(offer.condition_notes);
@@ -313,20 +409,31 @@
       tabNew.setAttribute('aria-pressed', String(condition === 'new'));
       tabUsed.setAttribute('aria-pressed', String(condition === 'used'));
       title.textContent = condition === 'new' ? 'Select Size' : 'All second-hand items';
-      hint.textContent = condition === 'new' ? 'Price shown is for the current seller in queue' : 'Every item has its own defects. No queue selection.';
-      const available = listings.some(item => item.condition === condition);
+      hint.textContent =
+        condition === 'new'
+          ? 'Price shown is for the current seller in queue'
+          : 'Every item has its own defects. No queue selection.';
+      const available = listings.some((item) => item.condition === condition);
       empty.hidden = available;
       emptyTitle.textContent = `No ${condition === 'new' ? 'first-hand' : 'second-hand'} items available`;
       if (condition === 'new') renderFirstHand();
       else renderUsed();
     }
     tabNew.disabled = tabUsed.disabled = false;
-    tabNew.addEventListener('click', () => { condition = 'new'; render(); });
-    tabUsed.addEventListener('click', () => { condition = 'used'; render(); });
+    tabNew.addEventListener('click', () => {
+      condition = 'new';
+      render();
+    });
+    tabUsed.addEventListener('click', () => {
+      condition = 'used';
+      render();
+    });
     render();
   }
 
   // ── 2. Order Placement (Only Real DB Orders with Strict Checks) ───────────────
+  // Check sign-in and the delivery address, then submit to /api/orders.
+
   async function handlePlaceOrder(product, listingItem) {
     const priceNum = Number(listingItem.display_price || listingItem.price || 0);
 
@@ -371,8 +478,8 @@
             addressLine: '123 Sukhumvit Road',
             district: 'Khlong Toei',
             province: 'Bangkok',
-            postalCode: '10110'
-          })
+            postalCode: '10110',
+          }),
         });
         if (newAddrRes.ok) {
           const newAddrData = await newAddrRes.json();
@@ -401,7 +508,7 @@
           addressId: addressId,
           expectedDisplayPrice: priceNum,
           offerId: listingItem.condition === 'used' ? listingItem.offer_id : null,
-        })
+        }),
       });
 
       // Strict failure check: Do NOT show success or save to localStorage if API rejects!
@@ -434,7 +541,6 @@
 
       addLocalOrder(realOrder);
       showOrderConfirmationPage(realOrder, product);
-
     } catch (networkError) {
       console.error('Order placement network error:', networkError);
       alert('Network error while placing order. Please try again.');
@@ -442,14 +548,19 @@
   }
 
   // ── 3. Order Action Screen ("Pay or Cancel") ──────────────────────────────────
+  // Order summary page with demo payment and cancellation actions.
+
   function showOrderConfirmationPage(order, product) {
     const page = renderTemplate('tpl-order-confirmation');
 
     page.querySelector('#bp-order-number').textContent = `Order #${order.order_id}`;
     page.querySelector('#bp-order-product-name').textContent = displayText(order.product_name);
-    page.querySelector('#bp-order-product-meta').textContent = `${order.brand_name || ''} · Size ${order.size}`;
-    page.querySelector('#bp-order-condition').textContent = order.condition === 'new' ? '✨ One hand' : '🔄 Second hand';
-    page.querySelector('#bp-order-price').textContent = `${Number(order.price).toFixed(2)} THB`;
+    page.querySelector('#bp-order-product-meta').textContent =
+      `${order.brand_name || ''} · Size ${order.size}`;
+    page.querySelector('#bp-order-condition').textContent =
+      order.condition === 'new' ? '✨ One hand' : '🔄 Second hand';
+    page.querySelector('#bp-order-price').textContent =
+      `${Number(order.price).toFixed(2)} Owl Coin`;
 
     renderThumb(page.querySelector('#bp-order-thumb'), product || order);
 
@@ -468,7 +579,7 @@
       }
 
       try {
-        const payRes = await fetch(`/api/orders/${order.order_id}/demo-payment`, {
+        const payRes = await fetch(`/api/orders/${order.order_id}/owl-coin-payment`, {
           method: 'POST',
           credentials: 'same-origin',
         });
@@ -478,7 +589,7 @@
           alert(err.error || 'Payment failed. Please try again.');
           if (payBtn) {
             payBtn.disabled = false;
-            payBtn.textContent = '💳 Pay';
+            payBtn.textContent = 'Pay with Owl Coin';
           }
           return;
         }
@@ -494,19 +605,20 @@
         `;
         if (actionsBox) actionsBox.hidden = true;
         if (postActionsBox) postActionsBox.hidden = false;
-
       } catch (err) {
         alert('Network error while processing payment. Please check your connection.');
         if (payBtn) {
           payBtn.disabled = false;
-          payBtn.textContent = '💳 Pay';
+          payBtn.textContent = 'Pay with Owl Coin';
         }
       }
     });
 
     // ── Cancellation Handler (Cancellation requests must wait for Admin review!) ──
     page.querySelector('#btn-order-cancel')?.addEventListener('click', async () => {
-      const confirmCancel = confirm('Are you sure you want to request cancellation for this order?');
+      const confirmCancel = confirm(
+        'Are you sure you want to request cancellation for this order?',
+      );
       if (!confirmCancel) return;
 
       const cancelBtn = page.querySelector('#btn-order-cancel');
@@ -520,7 +632,7 @@
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ reason: 'Buyer requested cancellation' })
+          body: JSON.stringify({ reason: 'Buyer requested cancellation' }),
         });
 
         if (!cancelRes.ok) {
@@ -544,7 +656,6 @@
         `;
         if (actionsBox) actionsBox.hidden = true;
         if (postActionsBox) postActionsBox.hidden = false;
-
       } catch (err) {
         alert('Network error while requesting cancellation.');
         if (cancelBtn) {
@@ -559,6 +670,8 @@
   }
 
   // ── 4. "My Order" Page (Authoritative DB Status over LocalStorage) ────────────
+  // Order history page: load purchases and current statuses from the API.
+
   async function showBuyerOrdersPage() {
     const page = renderTemplate('tpl-buyer-orders');
     page.querySelector('#bo-back')?.addEventListener('click', () => window.location.reload());
@@ -567,7 +680,7 @@
     const emptyBox = page.querySelector('#bo-empty');
     if (!list) return;
 
-    const localOrders = getLocalOrders();
+    page.querySelector('#bo-refresh')?.addEventListener('click', showBuyerOrdersPage);
 
     // Fetch authoritative orders from backend database
     let backendOrders = [];
@@ -575,7 +688,7 @@
       const res = await fetch('/api/orders', { credentials: 'same-origin' });
       if (res.ok) {
         const data = await res.json();
-        backendOrders = (data.orders || []).map(o => {
+        backendOrders = (data.orders || []).map((o) => {
           // Accurate DB status mapping:
           // DB status: 'awaiting_payment', 'processing', 'completed', 'cancelled'
           // DB cancellation_status: null, 'pending', 'approved', 'rejected'
@@ -601,26 +714,24 @@
             status: mappedStatus,
             cancellation_status: o.cancellation_status || null,
             raw_status: o.status,
+            fulfillment_status: o.fulfillment_status,
+            tracking_number: o.tracking_number,
+            carrier: o.carrier,
+            refund_status: o.refund_status,
+            refund_amount: o.refund_amount,
+            refund_method: o.refund_method,
             created_at: o.created_at || new Date().toISOString(),
           };
         });
+      } else {
+        throw new Error('Unable to load order status.');
       }
-    } catch (_) {}
+    } catch (_) {
+      list.textContent = 'Unable to load orders. Use Refresh status to try again.';
+      return;
+    }
 
-    // Authoritative merge: DB data ALWAYS takes priority over local data!
-    const orderMap = new Map();
-    backendOrders.forEach(o => {
-      orderMap.set(String(o.order_id), o);
-    });
-
-    // Only keep local orders if not yet fetched from DB
-    localOrders.forEach(o => {
-      if (!orderMap.has(String(o.order_id))) {
-        orderMap.set(String(o.order_id), o);
-      }
-    });
-
-    const orders = Array.from(orderMap.values());
+    const orders = backendOrders;
     orders.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
 
     // Sync authoritative status back to local storage
@@ -629,7 +740,9 @@
     if (orders.length === 0) {
       list.innerHTML = '';
       if (emptyBox) emptyBox.hidden = false;
-      page.querySelector('#bo-empty-explore')?.addEventListener('click', () => window.location.reload());
+      page
+        .querySelector('#bo-empty-explore')
+        ?.addEventListener('click', () => window.location.reload());
       return;
     }
 
@@ -658,12 +771,15 @@
       const cond = document.createElement('span');
       cond.className = 'mo-item-cond';
       const condLabel = order.condition === 'new' ? 'One hand' : 'Second hand';
-      cond.textContent = `${condLabel} · ${Number(order.price).toFixed(2)} THB · Size ${order.size}`;
+      cond.textContent = `${condLabel} · ${Number(order.price).toFixed(2)} Owl Coin · Size ${order.size}`;
 
       const statusSpan = document.createElement('span');
       const s = order.status || 'pending_payment';
 
-      if (s === 'paid') {
+      if (order.fulfillment_status === 'completed') {
+        statusSpan.className = 'bp-status-badge bp-status-paid';
+        statusSpan.textContent = 'Completed';
+      } else if (s === 'paid') {
         statusSpan.className = 'bp-status-badge bp-status-paid';
         statusSpan.textContent = '✅ Paid';
       } else if (s === 'cancelled') {
@@ -678,16 +794,72 @@
       }
 
       info.append(name, cond, statusSpan);
+      const progress = document.createElement('span');
+      progress.className = 'mo-item-cond';
+      progress.textContent = window.orderFulfillmentLabel(order.fulfillment_status);
+      if (order.cancellation_status === 'rejected')
+        progress.textContent += ' · Cancellation rejected';
+      if (order.tracking_number)
+        progress.textContent += ' · ' + order.carrier + ' / ' + order.tracking_number;
+      info.append(progress);
+      if (order.refund_status) {
+        const label = {
+          requested: 'Refund requested',
+          approved: 'Refund approved',
+          paid:
+            order.refund_method === 'owl_coin'
+              ? 'Owl Coin returned'
+              : order.refund_method === 'demo'
+                ? 'Demo refund recorded'
+                : 'Refund paid',
+        }[order.refund_status];
+        const refund = document.createElement('span');
+        refund.className = 'mo-item-cond';
+        refund.textContent =
+          label +
+          ' · ' +
+          order.refund_amount +
+          (order.refund_method === 'owl_coin' ? ' Owl Coin' : ' THB');
+        info.append(refund);
+      }
 
-      // Only show action buttons if awaiting payment
-      if (s === 'pending_payment') {
+      if (order.fulfillment_status === 'outbound') {
+        const receipt = document.createElement('button');
+        receipt.type = 'button';
+        receipt.className = 'bp-btn bp-btn-pay bp-btn-sm';
+        receipt.textContent = 'Confirm receipt';
+        receipt.addEventListener('click', async () => {
+          if (!confirm('Confirm you received this order?')) return;
+          receipt.disabled = true;
+          try {
+            const response = await fetch('/api/orders/' + order.order_id + '/receipt', {
+              method: 'POST',
+            });
+            if (!response.ok) {
+              const data = await response.json().catch(() => ({}));
+              throw Error(data.error || 'Could not confirm receipt.');
+            }
+            showBuyerOrdersPage();
+          } catch (error) {
+            alert(error.message);
+            receipt.disabled = false;
+          }
+        });
+        info.append(receipt);
+      }
+
+      const canPay = s === 'pending_payment';
+      const canCancel =
+        !order.cancellation_status &&
+        ['awaiting_payment', 'awaiting_seller_shipment'].includes(order.fulfillment_status);
+      if (canPay || canCancel) {
         const actionRow = document.createElement('div');
         actionRow.className = 'bp-order-item-actions';
 
         const payBtn = document.createElement('button');
         payBtn.type = 'button';
         payBtn.className = 'bp-btn bp-btn-pay bp-btn-sm';
-        payBtn.textContent = '💳 Pay';
+        payBtn.textContent = 'Pay with Owl Coin';
 
         const cancelBtn = document.createElement('button');
         cancelBtn.type = 'button';
@@ -698,7 +870,7 @@
           payBtn.disabled = true;
           payBtn.textContent = 'Paying…';
           try {
-            const payRes = await fetch(`/api/orders/${order.order_id}/demo-payment`, {
+            const payRes = await fetch(`/api/orders/${order.order_id}/owl-coin-payment`, {
               method: 'POST',
               credentials: 'same-origin',
             });
@@ -706,7 +878,7 @@
               const err = await payRes.json().catch(() => ({}));
               alert(err.error || 'Payment failed.');
               payBtn.disabled = false;
-              payBtn.textContent = '💳 Pay';
+              payBtn.textContent = 'Pay with Owl Coin';
               return;
             }
             updateLocalOrderStatus(order.order_id, 'paid');
@@ -714,7 +886,7 @@
           } catch (_) {
             alert('Network error during payment.');
             payBtn.disabled = false;
-            payBtn.textContent = '💳 Pay';
+            payBtn.textContent = 'Pay with Owl Coin';
           }
         });
 
@@ -727,7 +899,7 @@
               method: 'POST',
               credentials: 'same-origin',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ reason: 'Buyer cancelled' })
+              body: JSON.stringify({ reason: 'Buyer cancelled' }),
             });
             if (!cancelRes.ok) {
               const err = await cancelRes.json().catch(() => ({}));
@@ -746,7 +918,8 @@
           }
         });
 
-        actionRow.append(payBtn, cancelBtn);
+        if (canPay) actionRow.append(payBtn);
+        if (canCancel) actionRow.append(cancelBtn);
         info.append(actionRow);
       }
 
@@ -756,6 +929,8 @@
   }
 
   // ── 5. Ensure "My Order" In Profile Hover Menu ────────────────────────────────
+  // Add the order history action to the profile menu.
+
   function ensureMyOrderInProfileMenu() {
     const menu = document.getElementById('profile-dropdown-menu');
     if (!menu) return;
@@ -787,6 +962,8 @@
   }
 
   // ── Initialization ───────────────────────────────────────────────────────────
+  // Bind controls and prepare data when the page is ready.
+
   function init() {
     setupModalBuyInterception();
     ensureMyOrderInProfileMenu();

@@ -1,3 +1,4 @@
+// Product heart buttons: keep account-specific state in localStorage and notify other screens.
 // wishlist.js — Wishlist functionality for product cards.
 // Displays an empty heart icon on each product card.
 // Clicking toggles the heart and fills it with vibrant pink.
@@ -10,10 +11,14 @@
 
   // ── Wishlist State Management ───────────────────────────────────────────────
 
+  // Use an account-specific key for saved hearts.
+
   function getWishlistKey() {
     const email = window.currentUser?.email;
     return email ? `${STORAGE_KEY}_${email.trim().toLowerCase()}` : STORAGE_KEY;
   }
+
+  // Read saved product IDs from localStorage.
 
   function getStoredWishlist() {
     try {
@@ -25,6 +30,8 @@
     }
   }
 
+  // Save wishlist IDs in this account's localStorage.
+
   function saveWishlist(set) {
     try {
       const key = getWishlistKey();
@@ -35,6 +42,8 @@
   function isWishlisted(productId) {
     return getStoredWishlist().has(Number(productId));
   }
+
+  // Toggle the local heart state and notify matching product cards.
 
   function toggleWishlist(productId) {
     const id = Number(productId);
@@ -48,13 +57,15 @@
     saveWishlist(wishlist);
 
     // Update all matching buttons in the DOM for this product ID
-    document.querySelectorAll(`.wishlist-btn[data-product-id="${id}"]`).forEach(btn => {
+    document.querySelectorAll(`.wishlist-btn[data-product-id="${id}"]`).forEach((btn) => {
       syncButtonState(btn, added);
     });
 
-    window.dispatchEvent(new CustomEvent('wishlist-updated', {
-      detail: { productId: id, isWishlisted: added, totalCount: wishlist.size }
-    }));
+    window.dispatchEvent(
+      new CustomEvent('wishlist-updated', {
+        detail: { productId: id, isWishlisted: added, totalCount: wishlist.size },
+      }),
+    );
 
     return added;
   }
@@ -124,7 +135,7 @@
     const grid = document.getElementById('product-grid');
     if (!grid) return;
 
-    grid.querySelectorAll('.card').forEach(card => {
+    grid.querySelectorAll('.card').forEach((card) => {
       if (card.querySelector('.wishlist-btn')) return;
       const media = card.querySelector('.card-media');
       const label = card.querySelector('.card-label');
@@ -137,6 +148,8 @@
       if (id) attachToCard(card, id);
     });
   }
+
+  // Watch for new product cards and attach heart buttons.
 
   function initObserver() {
     const grid = document.getElementById('product-grid');
@@ -165,7 +178,6 @@
     createButton,
     attachToCard,
     scan: scanAndAttach,
-    getAll: () => Array.from(getStoredWishlist())
+    getAll: () => Array.from(getStoredWishlist()),
   };
 })();
-
