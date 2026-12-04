@@ -139,6 +139,7 @@ function fillMedia(media, product) {
 // Open product details and load available listings.
 
 async function showActionModal(product) {
+  window.currentModalProduct = product;
   const overlay = $('action-modal-overlay');
 
   // Populate header
@@ -165,7 +166,9 @@ async function showActionModal(product) {
   marketBox.innerHTML = '<div class="apm-loading">Loading listings…</div>';
 
   try {
-    const data = await getJson(`/api/products/${product.product_id}/market`);
+    const data = product.demo
+      ? product
+      : await getJson(`/api/products/${product.product_id}/market`);
     const listings = data.listings || [];
 
     if (listings.length > 0) {
@@ -225,7 +228,8 @@ async function showActionModal(product) {
     sellBtn.classList.remove('apm-btn-disabled');
     sellBtn.onclick = () => {
       overlay.classList.remove('is-open');
-      showSellForm(product);
+      if (product.demo) document.getElementById('gymshark-demo').showModal();
+      else showSellForm(product);
     };
   }
   $('modal-btn-buy').onclick = () => alert('Buy feature coming soon!');
@@ -845,20 +849,11 @@ function makeCard(product) {
   card.type = 'button';
   card.className = 'card';
   if (!product.demo) card.dataset.productId = String(product.product_id);
-  card.addEventListener('click', () => {
-    if (product.demo) document.getElementById('gymshark-demo').showModal();
-    else showActionModal(product);
-  });
+  card.addEventListener('click', () => showActionModal(product));
 
   const media = document.createElement('div');
   media.className = 'card-media tint-' + (product.demo ? 3 : product.product_id % 5);
   if (!product.demo) media.dataset.productId = String(product.product_id);
-  const label = document.createElement('span');
-  label.className = 'card-label';
-  label.textContent = product.demo
-    ? 'Clothing · Demo'
-    : `${product.category} / ${String(product.product_id).padStart(3, '0')}`;
-  media.append(label);
   fillMedia(media, product);
 
   // Wishlist heart button (empty heart by default, filled with pink on click)

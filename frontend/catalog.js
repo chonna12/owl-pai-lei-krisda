@@ -53,6 +53,14 @@
       ) {
         products.unshift({
           demo: true,
+          listings: ['S', 'M', 'L', 'XL'].map((size, index) => ({
+            variant_id: index + 1,
+            size,
+            color: 'Standard',
+            condition: 'new',
+            display_price: 890,
+            condition_notes: 'Demo listing. No order will be saved.',
+          })),
           name: 'Gymshark',
           brand_name: 'Gymshark',
           category: 'Clothing',

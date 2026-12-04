@@ -214,20 +214,25 @@
     grid.textContent = 'Loading sizes and prices…';
     tabNew.disabled = tabUsed.disabled = true;
     try {
-      const [marketResponse, variantResponse] = await Promise.all([
-        fetch(`/api/products/${product.product_id}/market`, { credentials: 'same-origin' }),
-        fetch(`/api/products/${product.product_id}/variants`, { credentials: 'same-origin' }),
-      ]);
-      if (!marketResponse.ok || !variantResponse.ok)
-        throw new Error('Could not load available items. Please go back and try again.');
-      const market = await marketResponse.json();
-      const catalog = await variantResponse.json();
-      variants = Array.isArray(catalog.variants) ? catalog.variants : [];
-      const validIds = new Set(variants.map((v) => String(v.variant_id)));
-      // Only actual, active catalog variants and approved market offers are buyable.
-      listings = (Array.isArray(market.listings) ? market.listings : []).filter(
-        (item) => validIds.has(String(item.variant_id)) && Number(item.display_price) > 0,
-      );
+      if (product.demo) {
+        variants = product.listings;
+        listings = product.listings;
+      } else {
+        const [marketResponse, variantResponse] = await Promise.all([
+          fetch(`/api/products/${product.product_id}/market`, { credentials: 'same-origin' }),
+          fetch(`/api/products/${product.product_id}/variants`, { credentials: 'same-origin' }),
+        ]);
+        if (!marketResponse.ok || !variantResponse.ok)
+          throw new Error('Could not load available items. Please go back and try again.');
+        const market = await marketResponse.json();
+        const catalog = await variantResponse.json();
+        variants = Array.isArray(catalog.variants) ? catalog.variants : [];
+        const validIds = new Set(variants.map((v) => String(v.variant_id)));
+        // Only actual, active catalog variants and approved market offers are buyable.
+        listings = (Array.isArray(market.listings) ? market.listings : []).filter(
+          (item) => validIds.has(String(item.variant_id)) && Number(item.display_price) > 0,
+        );
+      }
     } catch (error) {
       grid.replaceChildren();
       empty.hidden = false;
@@ -296,7 +301,10 @@
       buy.textContent = buy.disabled
         ? 'You cannot buy your own item'
         : `Buy ${label} · ฿${money(offer.display_price)} →`;
-      buy.onclick = () => handlePlaceOrder(product, offer);
+      buy.onclick = () => {
+        if (product.demo) alert('Demo selection confirmed. No order was saved.');
+        else handlePlaceOrder(product, offer);
+      };
       panel.hidden = false;
     }
     // Show current queue prices by size and disable unavailable sizes.
