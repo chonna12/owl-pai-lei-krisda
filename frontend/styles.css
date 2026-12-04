@@ -367,7 +367,7 @@ a {
 
 .card-label {
   position: absolute;
-  top: 10px;
+  bottom: 10px;
   left: 10px;
   font-size: 10px;
   letter-spacing: 0.06em;
@@ -3023,4 +3023,113 @@ a {
 .bp-size-card.is-own-queue .bp-size-card-price,
 .bp-size-card.is-own-queue .bp-size-card-color {
   color: #a51f29;
+}
+
+/* Shared Admin and QC workspace layout. */
+body[data-staff-role] .staff-page {
+  max-width: 880px;
+}
+
+.staff-header {
+  position: relative;
+  padding: 24px;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  background: #173d31;
+  color: #fff;
+}
+
+.staff-header h1 {
+  margin: 8px 0 0;
+}
+
+.staff-header a {
+  color: #d8ebdf;
+}
+
+.staff-header #staff-logout {
+  margin-top: 12px;
+}
+
+.staff-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.staff-nav a,
+.staff-stage {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e4eee8;
+  color: #214d39;
+  font-weight: 600;
+}
+
+.staff-nav a:hover {
+  background: #cfe5d7;
+}
+
+.staff-section {
+  margin-block: 16px;
+  padding: clamp(14px, 4vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.staff-section h2,
+.staff-section h3 {
+  margin: 0 0 8px;
+}
+
+.staff-section .staff-card {
+  background: var(--page);
+}
+
+.staff-section .staff-card > p {
+  margin-block: 6px;
+}
+
+.staff-section button,
+.staff-header #staff-logout {
+  justify-self: start;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: #285747;
+  color: #fff;
+  padding: 8px 13px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.staff-header #staff-logout {
+  border-color: #a8c5b6;
+}
+
+.staff-section button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.staff-stage {
+  margin-bottom: 8px;
+}
+
+.staff-stage-inspect {
+  background: #fbebc2;
+  color: #674900;
+}
+
+.staff-stage-fail {
+  background: #fce5e5;
+  color: #851e29;
+}
+
+.staff-stage-incoming {
+  background: #e5eefb;
+  color: #224471;
 }

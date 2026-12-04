@@ -47,6 +47,18 @@
       if (currentRequestId !== requestId) return;
 
       const products = Array.isArray(data.products) ? data.products : [];
+      if (
+        (!search || 'gymshark training tee clothing demo'.includes(search.toLowerCase())) &&
+        (!category || category.toLowerCase() === 'clothing')
+      ) {
+        products.unshift({
+          demo: true,
+          name: 'Gymshark',
+          brand_name: 'Gymshark',
+          category: 'Clothing',
+          image: '/products/catalog/tee.jpg',
+        });
+      }
       if (typeof window.renderCatalogProducts !== 'function') {
         throw new Error('Catalog renderer is unavailable');
       }

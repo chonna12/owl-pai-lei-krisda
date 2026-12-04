@@ -844,20 +844,25 @@ function makeCard(product) {
   const card = document.createElement('button');
   card.type = 'button';
   card.className = 'card';
-  card.dataset.productId = String(product.product_id);
-  card.addEventListener('click', () => showActionModal(product));
+  if (!product.demo) card.dataset.productId = String(product.product_id);
+  card.addEventListener('click', () => {
+    if (product.demo) document.getElementById('gymshark-demo').showModal();
+    else showActionModal(product);
+  });
 
   const media = document.createElement('div');
-  media.className = 'card-media tint-' + (product.product_id % 5);
-  media.dataset.productId = String(product.product_id);
+  media.className = 'card-media tint-' + (product.demo ? 3 : product.product_id % 5);
+  if (!product.demo) media.dataset.productId = String(product.product_id);
   const label = document.createElement('span');
   label.className = 'card-label';
-  label.textContent = `${product.category} / ${String(product.product_id).padStart(3, '0')}`;
+  label.textContent = product.demo
+    ? 'Clothing · Demo'
+    : `${product.category} / ${String(product.product_id).padStart(3, '0')}`;
   media.append(label);
   fillMedia(media, product);
 
   // Wishlist heart button (empty heart by default, filled with pink on click)
-  if (window.Wishlist && typeof window.Wishlist.createButton === 'function') {
+  if (!product.demo && window.Wishlist && typeof window.Wishlist.createButton === 'function') {
     media.append(window.Wishlist.createButton(product.product_id));
   }
 

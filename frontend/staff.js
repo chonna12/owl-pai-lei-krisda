@@ -3,6 +3,14 @@ const isAdmin = role === 'admin';
 const list = document.querySelector('#staff-list');
 const status = document.querySelector('#staff-status');
 const logout = document.querySelector('#staff-logout');
+const qcStages = {
+  awaiting_qc: ['Ready to inspect', 'inspect'],
+  ready_to_ship: ['QC passed · Ship to buyer', 'pass'],
+  qc_failed: ['QC failed · Return to seller', 'fail'],
+  inbound: ['Incoming · Mark received', 'incoming'],
+  return_in_transit: ['Returning · Confirm delivery', 'incoming'],
+};
+const qcStageOrder = Object.keys(qcStages);
 
 function element(tag, text) {
   const node = document.createElement(tag);
@@ -75,11 +83,14 @@ function card(row) {
   article.className = 'staff-card';
   article.append(
     element('h2', '#' + id + ' · ' + row.name),
-    element(
-      'p',
-      [row.size, row.color, row.condition || row.fulfillment_status].filter(Boolean).join(' · '),
-    ),
+    element('p', [row.size, row.color, row.condition].filter(Boolean).join(' · ')),
   );
+  if (!isAdmin && qcStages[row.fulfillment_status]) {
+    const [label, tone] = qcStages[row.fulfillment_status];
+    const badge = element('span', label);
+    badge.className = 'staff-stage staff-stage-' + tone;
+    article.append(badge);
+  }
   if (isAdmin) {
     article.append(
       element(
@@ -182,6 +193,12 @@ function card(row) {
 async function load(prefix = '') {
   try {
     const { rows } = await request(isAdmin ? '/api/admin/offers' : '/api/qc/orders');
+    if (!isAdmin) {
+      rows.sort(
+        (a, b) =>
+          qcStageOrder.indexOf(a.fulfillment_status) - qcStageOrder.indexOf(b.fulfillment_status),
+      );
+    }
     list.replaceChildren(...rows.map(card));
     status.textContent = [
       prefix,

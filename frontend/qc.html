@@ -8,14 +8,16 @@
   </head>
   <body data-staff-role="qc">
     <main class="staff-page">
-      <header>
-        <p>Owl Pai Lei</p>
+      <header class="staff-header">
+        <a href="/">Owl Pai Lei</a>
         <h1>QC inspections</h1>
         <button id="staff-logout" type="button" hidden>Sign out</button>
       </header>
-      <p id="staff-status" role="status">Loading workspace…</p>
-      <div id="staff-list"></div>
-      <p><a href="/">Back to sign in or home</a></p>
+      <section class="staff-section" aria-labelledby="qc-queue-heading">
+        <h2 id="qc-queue-heading">Orders to process</h2>
+        <p id="staff-status" role="status">Loading workspace…</p>
+        <div id="staff-list"></div>
+      </section>
     </main>
     <script src="staff.js" defer></script>
   </body>

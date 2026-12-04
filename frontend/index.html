@@ -1079,6 +1079,30 @@
     <script src="approve.js?v=cleanup-1"></script>
     <script src="catalog.js?v=catalog-1"></script>
     <script src="manage.js?v=cleanup-1"></script>
+    <dialog
+      id="gymshark-demo"
+      class="wallet-card wallet-dialog"
+      aria-labelledby="gymshark-demo-title"
+    >
+      <form method="dialog">
+        <h2 id="gymshark-demo-title">Gymshark</h2>
+        <p>Sample training tee for trying the size selector.</p>
+        <label>
+          Select size
+          <select name="demo-size" required>
+            <option value="">Choose a size</option>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+          </select>
+        </label>
+        <div class="wallet-actions">
+          <button type="submit" formnovalidate>Close</button>
+          <button type="submit">Confirm demo selection</button>
+        </div>
+      </form>
+    </dialog>
     <script src="order-status.js"></script>
     <script src="buy.js?v=buy-grid-list-1"></script>
     <script src="identity.js?v=cleanup-1"></script>
