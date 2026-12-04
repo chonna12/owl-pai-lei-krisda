@@ -215,7 +215,7 @@
     tabNew.disabled = tabUsed.disabled = true;
     try {
       if (product.demo) {
-        variants = product.listings;
+        variants = product.listings.filter((listing) => listing.condition === 'new');
         listings = product.listings;
       } else {
         const [marketResponse, variantResponse] = await Promise.all([
@@ -290,9 +290,12 @@
       const label = `Size ${cleanSize(variant.size)}${variant.color && variant.color !== 'Standard' ? ' · ' + variant.color : ''}`;
       page.querySelector('#bp-sel-size').textContent = label;
       page.querySelector('#bp-sel-price').textContent = `฿${money(offer.display_price)}`;
-      page.querySelector('#bp-sel-badge').textContent = offer.is_own_queue
-        ? 'Your offer is first in queue'
-        : 'Current offer in queue';
+      const badge = page.querySelector('#bp-sel-badge');
+      badge.textContent = product.demo
+        ? 'Ready to buy'
+        : offer.is_own_queue
+          ? 'Your offer is first in queue'
+          : 'Current offer in queue';
       page.querySelector('#bp-sel-notes').textContent =
         displayText(offer.condition_notes) ||
         'Price includes the platform fee. Shipping is shown at checkout.';
@@ -301,10 +304,7 @@
       buy.textContent = buy.disabled
         ? 'You cannot buy your own item'
         : `Buy ${label} · ฿${money(offer.display_price)} →`;
-      buy.onclick = () => {
-        if (product.demo) alert('Demo selection confirmed. No order was saved.');
-        else handlePlaceOrder(product, offer);
-      };
+      buy.onclick = () => handlePlaceOrder(product, offer);
       panel.hidden = false;
     }
     // Show current queue prices by size and disable unavailable sizes.
@@ -417,8 +417,9 @@
       tabNew.setAttribute('aria-pressed', String(condition === 'new'));
       tabUsed.setAttribute('aria-pressed', String(condition === 'used'));
       title.textContent = condition === 'new' ? 'Select Size' : 'All second-hand items';
-      hint.textContent =
-        condition === 'new'
+      hint.textContent = product.demo
+        ? 'Price by size'
+        : condition === 'new'
           ? 'Price shown is for the current seller in queue'
           : 'Every item has its own defects. No queue selection.';
       const available = listings.some((item) => item.condition === condition);
@@ -443,6 +444,10 @@
   // Check sign-in and the delivery address, then submit to /api/orders.
 
   async function handlePlaceOrder(product, listingItem) {
+    if (product.demo) {
+      alert('Selection confirmed. No order was saved.');
+      return;
+    }
     const priceNum = Number(listingItem.display_price || listingItem.price || 0);
 
     // 1. Ensure user is logged in

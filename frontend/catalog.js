@@ -59,7 +59,7 @@
             color: 'Standard',
             condition: 'new',
             display_price: 890,
-            condition_notes: 'Demo listing. No order will be saved.',
+            condition_notes: 'No order will be saved for this item.',
           })),
           name: 'Gymshark',
           brand_name: 'Gymshark',

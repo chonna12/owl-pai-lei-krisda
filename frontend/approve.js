@@ -228,8 +228,7 @@ async function showActionModal(product) {
     sellBtn.classList.remove('apm-btn-disabled');
     sellBtn.onclick = () => {
       overlay.classList.remove('is-open');
-      if (product.demo) document.getElementById('gymshark-demo').showModal();
-      else showSellForm(product);
+      showSellForm(product);
     };
   }
   $('modal-btn-buy').onclick = () => alert('Buy feature coming soon!');
@@ -278,13 +277,18 @@ async function showSellForm(product) {
     variantStatus.textContent = 'Loading available sizes…';
     setVariantPlaceholder('Loading sizes…');
     try {
-      const data = await getJson(`/api/products/${product.product_id}/variants`, {
-        signal: AbortSignal.timeout(10000),
-      });
+      const data = product.demo
+        ? { variants: product.listings.filter((listing) => listing.condition === 'new') }
+        : await getJson(`/api/products/${product.product_id}/variants`, {
+            signal: AbortSignal.timeout(10000),
+          });
       const sizes = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
       const variants = (data.variants || [])
         .filter(
-          (v) => v.variant_id && v.size && String(v.product_id) === String(product.product_id),
+          (v) =>
+            v.variant_id &&
+            v.size &&
+            (product.demo || String(v.product_id) === String(product.product_id)),
         )
         .sort((a, b) => {
           const ai = sizes.indexOf(a.size),
@@ -394,6 +398,11 @@ async function showSellForm(product) {
     btn.textContent = 'Submitting…';
     message.textContent = '';
     try {
+      if (product.demo) {
+        if (!e.currentTarget.reportValidity()) return;
+        alert('Your listing preview is complete. No listing was saved.');
+        return;
+      }
       const result = await sellerRequest('/api/seller/offers', {
         method: 'POST',
         body: JSON.stringify({
