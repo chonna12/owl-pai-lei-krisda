@@ -166,9 +166,7 @@ async function showActionModal(product) {
   marketBox.innerHTML = '<div class="apm-loading">Loading listings…</div>';
 
   try {
-    const data = product.demo
-      ? product
-      : await getJson(`/api/products/${product.product_id}/market`);
+    const data = await getJson(`/api/products/${product.product_id}/market`);
     const listings = data.listings || [];
 
     if (listings.length > 0) {
@@ -277,18 +275,13 @@ async function showSellForm(product) {
     variantStatus.textContent = 'Loading available sizes…';
     setVariantPlaceholder('Loading sizes…');
     try {
-      const data = product.demo
-        ? { variants: product.listings.filter((listing) => listing.condition === 'new') }
-        : await getJson(`/api/products/${product.product_id}/variants`, {
-            signal: AbortSignal.timeout(10000),
-          });
+      const data = await getJson(`/api/products/${product.product_id}/variants`, {
+        signal: AbortSignal.timeout(10000),
+      });
       const sizes = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
       const variants = (data.variants || [])
         .filter(
-          (v) =>
-            v.variant_id &&
-            v.size &&
-            (product.demo || String(v.product_id) === String(product.product_id)),
+          (v) => v.variant_id && v.size && String(v.product_id) === String(product.product_id),
         )
         .sort((a, b) => {
           const ai = sizes.indexOf(a.size),
@@ -398,11 +391,6 @@ async function showSellForm(product) {
     btn.textContent = 'Submitting…';
     message.textContent = '';
     try {
-      if (product.demo) {
-        if (!e.currentTarget.reportValidity()) return;
-        alert('Your listing preview is complete. No listing was saved.');
-        return;
-      }
       const result = await sellerRequest('/api/seller/offers', {
         method: 'POST',
         body: JSON.stringify({
@@ -857,16 +845,16 @@ function makeCard(product) {
   const card = document.createElement('button');
   card.type = 'button';
   card.className = 'card';
-  if (!product.demo) card.dataset.productId = String(product.product_id);
+  card.dataset.productId = String(product.product_id);
   card.addEventListener('click', () => showActionModal(product));
 
   const media = document.createElement('div');
-  media.className = 'card-media tint-' + (product.demo ? 3 : product.product_id % 5);
-  if (!product.demo) media.dataset.productId = String(product.product_id);
+  media.className = 'card-media tint-' + (product.product_id % 5);
+  media.dataset.productId = String(product.product_id);
   fillMedia(media, product);
 
   // Wishlist heart button (empty heart by default, filled with pink on click)
-  if (!product.demo && window.Wishlist && typeof window.Wishlist.createButton === 'function') {
+  if (window.Wishlist && typeof window.Wishlist.createButton === 'function') {
     media.append(window.Wishlist.createButton(product.product_id));
   }
 

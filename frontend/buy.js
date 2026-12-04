@@ -214,25 +214,20 @@
     grid.textContent = 'Loading sizes and prices…';
     tabNew.disabled = tabUsed.disabled = true;
     try {
-      if (product.demo) {
-        variants = product.listings.filter((listing) => listing.condition === 'new');
-        listings = product.listings;
-      } else {
-        const [marketResponse, variantResponse] = await Promise.all([
-          fetch(`/api/products/${product.product_id}/market`, { credentials: 'same-origin' }),
-          fetch(`/api/products/${product.product_id}/variants`, { credentials: 'same-origin' }),
-        ]);
-        if (!marketResponse.ok || !variantResponse.ok)
-          throw new Error('Could not load available items. Please go back and try again.');
-        const market = await marketResponse.json();
-        const catalog = await variantResponse.json();
-        variants = Array.isArray(catalog.variants) ? catalog.variants : [];
-        const validIds = new Set(variants.map((v) => String(v.variant_id)));
-        // Only actual, active catalog variants and approved market offers are buyable.
-        listings = (Array.isArray(market.listings) ? market.listings : []).filter(
-          (item) => validIds.has(String(item.variant_id)) && Number(item.display_price) > 0,
-        );
-      }
+      const [marketResponse, variantResponse] = await Promise.all([
+        fetch(`/api/products/${product.product_id}/market`, { credentials: 'same-origin' }),
+        fetch(`/api/products/${product.product_id}/variants`, { credentials: 'same-origin' }),
+      ]);
+      if (!marketResponse.ok || !variantResponse.ok)
+        throw new Error('Could not load available items. Please go back and try again.');
+      const market = await marketResponse.json();
+      const catalog = await variantResponse.json();
+      variants = Array.isArray(catalog.variants) ? catalog.variants : [];
+      const validIds = new Set(variants.map((v) => String(v.variant_id)));
+      // Only actual, active catalog variants and approved market offers are buyable.
+      listings = (Array.isArray(market.listings) ? market.listings : []).filter(
+        (item) => validIds.has(String(item.variant_id)) && Number(item.display_price) > 0,
+      );
     } catch (error) {
       grid.replaceChildren();
       empty.hidden = false;
@@ -291,11 +286,9 @@
       page.querySelector('#bp-sel-size').textContent = label;
       page.querySelector('#bp-sel-price').textContent = `฿${money(offer.display_price)}`;
       const badge = page.querySelector('#bp-sel-badge');
-      badge.textContent = product.demo
-        ? 'Ready to buy'
-        : offer.is_own_queue
-          ? 'Your offer is first in queue'
-          : 'Current offer in queue';
+      badge.textContent = offer.is_own_queue
+        ? 'Your offer is first in queue'
+        : 'Current offer in queue';
       page.querySelector('#bp-sel-notes').textContent =
         displayText(offer.condition_notes) ||
         'Price includes the platform fee. Shipping is shown at checkout.';
@@ -417,9 +410,8 @@
       tabNew.setAttribute('aria-pressed', String(condition === 'new'));
       tabUsed.setAttribute('aria-pressed', String(condition === 'used'));
       title.textContent = condition === 'new' ? 'Select Size' : 'All second-hand items';
-      hint.textContent = product.demo
-        ? 'Price by size'
-        : condition === 'new'
+      hint.textContent =
+        condition === 'new'
           ? 'Price shown is for the current seller in queue'
           : 'Every item has its own defects. No queue selection.';
       const available = listings.some((item) => item.condition === condition);
@@ -444,10 +436,6 @@
   // Check sign-in and the delivery address, then submit to /api/orders.
 
   async function handlePlaceOrder(product, listingItem) {
-    if (product.demo) {
-      alert('Selection confirmed. No order was saved.');
-      return;
-    }
     const priceNum = Number(listingItem.display_price || listingItem.price || 0);
 
     // 1. Ensure user is logged in

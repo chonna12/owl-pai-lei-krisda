@@ -47,26 +47,6 @@
       if (currentRequestId !== requestId) return;
 
       const products = Array.isArray(data.products) ? data.products : [];
-      if (
-        (!search || 'gymshark training tee clothing demo'.includes(search.toLowerCase())) &&
-        (!category || category.toLowerCase() === 'clothing')
-      ) {
-        products.unshift({
-          demo: true,
-          listings: ['S', 'M', 'L', 'XL'].map((size, index) => ({
-            variant_id: index + 1,
-            size,
-            color: 'Standard',
-            condition: 'new',
-            display_price: 890,
-            condition_notes: 'No order will be saved for this item.',
-          })),
-          name: 'Gymshark',
-          brand_name: 'Gymshark',
-          category: 'Clothing',
-          image: '/products/catalog/tee.jpg',
-        });
-      }
       if (typeof window.renderCatalogProducts !== 'function') {
         throw new Error('Catalog renderer is unavailable');
       }
